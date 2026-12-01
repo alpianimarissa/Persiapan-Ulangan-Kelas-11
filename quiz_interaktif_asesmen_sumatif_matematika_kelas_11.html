@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interaktif Asesmen Sumatif - Matematika Kelas 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax untuk rendering rumus matematika -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        svg text {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+        }
+        .nav-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+        .nav-grid::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-teal-900 via-emerald-950 to-slate-900 text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap justify-between items-center gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider bg-teal-800/80 text-teal-200 px-2 py-0.5 rounded">Matematika Kelas 11</span>
+                    <span id="syncStatus" class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-300 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Menghubungkan penyimpanan...
+                    </span>
+                </div>
+                <h1 class="text-base sm:text-lg font-bold mt-0.5">Quiz Interaktif Asesmen Sumatif (35 Soal)</h1>
+            </div>
+
+            <!-- Statistik Skor -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-xs flex items-center gap-3">
+                    <div>
+                        <span class="text-slate-400 block text-[10px]">Terjawab</span>
+                        <span id="statAnswered" class="font-bold text-white text-sm">0/35</span>
+                    </div>
+                    <div class="h-6 w-px bg-slate-700"></div>
+                    <div>
+                        <span class="text-slate-400 block text-[10px]">Benar</span>
+                        <span id="statCorrect" class="font-bold text-emerald-400 text-sm">0</span>
+                    </div>
+                    <div class="h-6 w-px bg-slate-700"></div>
+                    <div>
+                        <span class="text-slate-400 block text-[10px]">Skor</span>
+                        <span id="statScore" class="font-bold text-teal-300 text-sm">0</span>
+                    </div>
+                </div>
+
+                <button onclick="openResetModal()" class="bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition shadow-sm">
+                    Reset Quiz
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Kolom Kiri: Area Soal Interaktif (8 kolom di desktop) -->
+        <section class="lg:col-span-8 space-y-4">
+            <!-- Kartu Soal -->
+            <div id="quizCard" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+                <!-- Header Soal -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span id="qNumberBadge" class="bg-teal-700 text-white font-bold px-3.5 py-1.5 rounded-xl text-sm shadow-sm">Soal 1</span>
+                        <span id="qCategoryBadge" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Kategori</span>
+                    </div>
+                    <span id="qTypeBadge" class="text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-lg">Pilihan Ganda</span>
+                </div>
+
+                <!-- Teks Soal -->
+                <div id="qText" class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium mb-5"></div>
+
+                <!-- Ilustrasi SVG (jika ada) -->
+                <div id="qIllustration" class="mb-6 hidden"></div>
+
+                <!-- Area Input Jawaban (Dinamis sesuai tipe soal) -->
+                <div id="qOptionsArea" class="space-y-2.5"></div>
+
+                <!-- Tombol Aksi untuk Tipe Multi-Select / Benar-Salah / Menjodohkan / Isian -->
+                <div id="qSubmitRow" class="mt-5 hidden">
+                    <button id="btnCheckAnswer" onclick="submitComplexAnswer()" class="w-full sm:w-auto bg-teal-700 hover:bg-teal-600 text-white font-semibold text-sm px-6 py-3 rounded-xl transition shadow">
+                        Periksa Jawaban
+                    </button>
+                </div>
+
+                <!-- Kotak Umpan Balik & Pembahasan Lengkap -->
+                <div id="feedbackArea" class="mt-6 hidden rounded-2xl p-5 border transition-all">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span id="feedbackIcon" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-white text-sm"></span>
+                        <h3 id="feedbackTitle" class="font-bold text-base"></h3>
+                    </div>
+                    <div id="feedbackKey" class="text-xs font-semibold uppercase tracking-wide mb-2"></div>
+                    <div id="feedbackExplanation" class="text-sm text-slate-800 leading-relaxed space-y-2 border-t border-black/10 pt-3"></div>
+                </div>
+            </div>
+
+            <!-- Navigasi Sebelumnya / Selanjutnya -->
+            <div class="flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                <button id="btnPrev" onclick="navigateQuestion(-1)" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:pointer-events-none transition">
+                    ← Sebelumnya
+                </button>
+                <span id="navIndicator" class="text-xs sm:text-sm font-semibold text-slate-500">1 dari 35</span>
+                <button id="btnNext" onclick="navigateQuestion(1)" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-600 text-white disabled:opacity-40 disabled:pointer-events-none transition">
+                    Selanjutnya →
+                </button>
+            </div>
+        </section>
+
+        <!-- Kolom Kanan: Panel Navigasi Nomor Soal (4 kolom di desktop) -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm lg:sticky lg:top-24">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-bold text-slate-800 text-sm">Navigasi Nomor Soal</h2>
+                <button onclick="openSummaryModal()" class="text-xs font-semibold text-teal-700 hover:text-teal-800 underline">
+                    Lihat Rekap Hasil
+                </button>
+            </div>
+
+            <!-- Legenda Status -->
+            <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 mb-4 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Belum</div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar</div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Salah</div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-teal-700 bg-white inline-block"></span> Aktif</div>
+            </div>
+
+            <!-- Grid 35 Nomor -->
+            <div id="navGrid" class="nav-grid grid grid-cols-7 sm:grid-cols-7 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto p-1"></div>
+
+            <!-- Progress Bar -->
+            <div class="mt-5 pt-4 border-t border-slate-100">
+                <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                    <span>Progres Pengerjaan</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="progressBar" class="bg-teal-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Modal Konfirmasi Reset (Custom Modal, tanpa confirm()) -->
+    <div id="resetModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Reset Semua Jawaban Quiz?</h3>
+            <p class="text-sm text-slate-600 mb-5">Seluruh jawaban dan riwayat skor Anda pada 35 soal ini akan dihapus sehingga Anda dapat mengulang quiz dari awal. Lanjutkan?</p>
+            <div class="flex justify-end gap-2.5">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Batal</button>
+                <button onclick="confirmResetQuiz()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">Ya, Reset Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Rekap Hasil -->
+    <div id="summaryModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Rekapitulasi Hasil Quiz</h3>
+                <button onclick="closeSummaryModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+            </div>
+            <div id="summaryContent" class="space-y-4 text-sm"></div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeSummaryModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-600 text-white transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK & Logika Quiz -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Konfigurasi Firebase dari environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'math11-quiz-app';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let docRef = null;
+
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            }
+        } catch (err) {
+            console.error("Inisialisasi Firebase:", err);
+        }
+
+        // ==================== BANK DATA 35 SOAL ====================
+        const QUESTIONS = [
+            {
+                id: 1,
+                category: "Konsep Fungsi (Grafik Kartesius)",
+                type: "tf",
+                typeLabel: "Benar / Salah (3 Pernyataan)",
+                text: "Perhatikan empat grafik relasi $y$ terhadap $x$ pada bidang Kartesius berikut. Berdasarkan uji garis vertikal (<em>vertical line test</em>), tentukan <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan!",
+                svg: `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="border border-slate-200 rounded-xl p-2.5 bg-slate-50 flex flex-col items-center">
+                        <svg viewBox="0 0 160 150" class="w-full max-w-[140px] h-auto">
+                            <line x1="15" y1="85" x2="145" y2="85" stroke="#64748b" stroke-width="1.2"/>
+                            <line x1="80" y1="15" x2="80" y2="130" stroke="#64748b" stroke-width="1.2"/>
+                            <text x="142" y="80" font-size="10" font-weight="bold" fill="#475569">x</text>
+                            <text x="85" y="22" font-size="10" font-weight="bold" fill="#475569">y</text>
+                            <path d="M 35 28 Q 80 135 125 28" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+                            <text x="80" y="144" font-size="11" font-weight="600" text-anchor="middle">Grafik (i)</text>
+                        </svg>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl p-2.5 bg-slate-50 flex flex-col items-center">
+                        <svg viewBox="0 0 160 150" class="w-full max-w-[140px] h-auto">
+                            <line x1="15" y1="75" x2="145" y2="75" stroke="#64748b" stroke-width="1.2"/>
+                            <line x1="45" y1="15" x2="45" y2="130" stroke="#64748b" stroke-width="1.2"/>
+                            <text x="142" y="70" font-size="10" font-weight="bold" fill="#475569">x</text>
+                            <text x="50" y="22" font-size="10" font-weight="bold" fill="#475569">y</text>
+                            <path d="M 130 25 Q -5 75 130 125" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+                            <text x="80" y="144" font-size="11" font-weight="600" text-anchor="middle">Grafik (ii)</text>
+                        </svg>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl p-2.5 bg-slate-50 flex flex-col items-center">
+                        <svg viewBox="0 0 160 150" class="w-full max-w-[140px] h-auto">
+                            <line x1="15" y1="75" x2="145" y2="75" stroke="#64748b" stroke-width="1.2"/>
+                            <line x1="80" y1="15" x2="80" y2="130" stroke="#64748b" stroke-width="1.2"/>
+                            <text x="142" y="70" font-size="10" font-weight="bold" fill="#475569">x</text>
+                            <text x="85" y="22" font-size="10" font-weight="bold" fill="#475569">y</text>
+                            <circle cx="80" cy="75" r="38" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+                            <text x="80" y="144" font-size="11" font-weight="600" text-anchor="middle">Grafik (iii)</text>
+                        </svg>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl p-2.5 bg-slate-50 flex flex-col items-center">
+                        <svg viewBox="0 0 160 150" class="w-full max-w-[140px] h-auto">
+                            <line x1="15" y1="75" x2="145" y2="75" stroke="#64748b" stroke-width="1.2"/>
+                            <line x1="80" y1="15" x2="80" y2="130" stroke="#64748b" stroke-width="1.2"/>
+                            <text x="142" y="70" font-size="10" font-weight="bold" fill="#475569">x</text>
+                            <text x="85" y="22" font-size="10" font-weight="bold" fill="#475569">y</text>
+                            <path d="M 35 122 C 65 120, 65 30, 80 75 C 95 120, 95 30, 125 28" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+                            <text x="80" y="144" font-size="11" font-weight="600" text-anchor="middle">Grafik (iv)</text>
+                        </svg>
+                    </div>
+                </div>`,
+                statements: [
+                    "Grafik (i) dan Grafik (iv) merupakan grafik fungsi $y = f(x)$.",
+                    "Grafik (ii) merupakan fungsi karena setiap nilai $y$ memiliki tepat satu pasangan $x$.",
+                    "Grafik (iii) bukan merupakan fungsi karena terdapat garis vertikal yang memotong kurva di dua titik."
+                ],
+                correct: ["B", "S", "B"],
+                keyText: "Benar – Salah – Benar",
+                explanation: `<p><strong>Konsep Uji Garis Vertikal:</strong> Sebuah grafik pada bidang Kartesius menyatakan fungsi $y = f(x)$ jika <em>tidak ada garis vertikal ($x = c$)</em> yang memotong grafik di lebih dari satu titik.</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>Grafik (i) & (iv):</strong> Setiap garis vertikal hanya memotong kurva maksimal di 1 titik $\\rightarrow$ <strong>Fungsi</strong> (Pernyataan 1 <strong>Benar</strong>).</li>
+                    <li><strong>Grafik (ii):</strong> Syarat fungsi $y = f(x)$ adalah setiap $x$ (domain) punya tepat satu pasangan $y$. Garis vertikal $x = 2$ memotong kurva di 2 titik $\\rightarrow$ <strong>Bukan fungsi</strong> (Pernyataan 2 <strong>Salah</strong>).</li>
+                    <li><strong>Grafik (iii):</strong> Garis vertikal $x = 0$ memotong lingkaran di puncak atas dan bawah (2 titik) $\\rightarrow$ <strong>Bukan fungsi</strong> (Pernyataan 3 <strong>Benar</strong>).</li>
+                </ul>`
+            },
+            {
+                id: 2,
+                category: "Daerah Asal (Fungsi Irasional-Rasional)",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Diketahui fungsi $f(x) = \\frac{3x - 1}{\\sqrt{10 - 2x}}$. Daerah asal alami ($D_f$) agar fungsi $f(x)$ terdefinisi pada bilangan real adalah . . . .",
+                options: [
+                    "$\\{x \\mid x \\le 5, x \\in \\mathbb{R}\\}$",
+                    "$\\{x \\mid x < 5, x \\in \\mathbb{R}\\}$",
+                    "$\\{x \\mid x \\ge 5, x \\in \\mathbb{R}\\}$",
+                    "$\\{x \\mid x > 5, x \\in \\mathbb{R}\\}$",
+                    "$\\{x \\mid x \\ne 5, x \\in \\mathbb{R}\\}$"
+                ],
+                correct: 1,
+                keyText: "B. {x | x < 5, x ∈ R}",
+                explanation: `<p>Bentuk akar $\\sqrt{10 - 2x}$ berada sebagai <strong>penyebut pecahan</strong>:</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>Syarat dalam akar: $10 - 2x \\ge 0$.</li>
+                    <li>Syarat penyebut pecahan: $\\sqrt{10 - 2x} \\ne 0 \\implies 10 - 2x \\ne 0$.</li>
+                </ul>
+                <p>Gabungan keduanya: $10 - 2x > 0 \\implies -2x > -10 \\implies x < 5$ (tanda berbalik saat dibagi bilangan negatif $-2$).</p>`
+            },
+            {
+                id: 3,
+                category: "Daerah Hasil (Range Fungsi Kuadrat)",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Diketahui fungsi kuadrat $g(x) = x^2 - 4x + 1$ dengan daerah asal dibatasi pada $D_g = \\{x \\mid -1 \\le x \\le 4, x \\in \\mathbb{R}\\}$. Daerah hasil ($R_g$) dari fungsi tersebut adalah . . . .",
+                options: [
+                    "$\\{y \\mid 1 \\le y \\le 6, y \\in \\mathbb{R}\\}$",
+                    "$\\{y \\mid -3 \\le y \\le 1, y \\in \\mathbb{R}\\}$",
+                    "$\\{y \\mid -3 \\le y \\le 6, y \\in \\mathbb{R}\\}$",
+                    "$\\{y \\mid -4 \\le y \\le 6, y \\in \\mathbb{R}\\}$",
+                    "$\\{y \\mid y \\ge -3, y \\in \\mathbb{R}\\}$"
+                ],
+                correct: 2,
+                keyText: "C. {y | -3 ≤ y ≤ 6, y ∈ R}",
+                explanation: `<p>Periksa sumbu simetri parabola terlebih dahulu:</p>
+                <ol class="list-decimal pl-5 space-y-1">
+                    <li><strong>Sumbu simetri:</strong> $x_p = -\\frac{b}{2a} = -\\frac{-4}{2(1)} = 2$. Karena $2 \\in [-1, 4]$, nilai minimum terjadi di puncak: $g(2) = 2^2 - 4(2) + 1 = \\mathbf{-3}$.</li>
+                    <li><strong>Ujung interval:</strong> $g(-1) = (-1)^2 - 4(-1) + 1 = \\mathbf{6}$ (maksimum) dan $g(4) = 4^2 - 4(4) + 1 = 1$.</li>
+                </ol>
+                <p>Jadi daerah hasilnya adalah $R_g = \\{y \\mid -3 \\le y \\le 6, y \\in \\mathbb{R}\\}$.</p>`
+            },
+            {
+                id: 4,
+                category: "Operasi Aljabar Fungsi",
+                type: "multi",
+                typeLabel: "Pilihan Ganda Kompleks (Lebih dari 1 jawaban)",
+                text: "Diketahui $f(x) = x^2 - 9$ dan $g(x) = x - 3$. Jika $h(x) = \\left(\\frac{f}{g}\\right)(x)$, manakah pernyataan berikut yang benar?",
+                options: [
+                    "Bentuk sederhana $h(x) = x + 3$ untuk $x \\ne 3$.",
+                    "Bilangan $3$ termasuk dalam daerah asal alami fungsi $h(x)$.",
+                    "Nilai dari $h(-2)$ adalah $1$.",
+                    "Nilai dari $h(3)$ adalah $6$.",
+                    "Daerah asal fungsi $h(x)$ adalah $\\{x \\mid x \\ne 3, x \\in \\mathbb{R}\\}$."
+                ],
+                correct: [0, 2, 4],
+                keyText: "Pernyataan 1, 3, dan 5",
+                explanation: `<p>$h(x) = \\frac{x^2 - 9}{x - 3}$ dengan syarat penyebut $x - 3 \\ne 0 \\implies x \\ne 3$.</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>Untuk $x \\ne 3$, $h(x) = \\frac{(x - 3)(x + 3)}{x - 3} = x + 3$ (Pernyataan 1 & 5 <strong>Benar</strong>).</li>
+                    <li>Karena $x = 3$ membuat penyebut nol, $3 \\notin D_h$ dan $h(3)$ tidak terdefinisi (Pernyataan 2 & 4 <strong>Salah</strong>).</li>
+                    <li>Untuk $x = -2$: $h(-2) = -2 + 3 = 1$ (Pernyataan 3 <strong>Benar</strong>).</li>
+                </ul>`
+            },
+            {
+                id: 5,
+                category: "Aplikasi Pengurangan Fungsi",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Sebuah konveksi memproduksi $x$ potong jaket per minggu. Biaya produksi total dinyatakan dengan $B(x) = 50.000x + 1.200.000$ (rupiah), sedangkan pendapatan penjualan dinyatakan dengan $P(x) = 130.000x - 500x^2$ (rupiah). Jika keuntungan bersih adalah $U(x) = (P - B)(x)$, berapakah keuntungan bersih saat memproduksi dan menjual $40$ potong jaket?",
+                options: [
+                    "$\\text{Rp}1.000.000,00$",
+                    "$\\text{Rp}1.200.000,00$",
+                    "$\\text{Rp}1.600.000,00$",
+                    "$\\text{Rp}2.000.000,00$",
+                    "$\\text{Rp}2.400.000,00$"
+                ],
+                correct: 1,
+                keyText: "B. Rp1.200.000,00",
+                explanation: `<p>$U(x) = (130.000x - 500x^2) - (50.000x + 1.200.000) = -500x^2 + 80.000x - 1.200.000$.</p>
+                <p>Substitusikan $x = 40$:</p>
+                <p>$$U(40) = -500(40)^2 + 80.000(40) - 1.200.000 = -800.000 + 3.200.000 - 1.200.000 = \\mathbf{1.200.000}$$</p>`
+            },
+            {
+                id: 6,
+                category: "Komposisi Fungsi Diskrit",
+                type: "match",
+                typeLabel: "Menjodohkan",
+                text: "Diketahui fungsi $f = \\{(-2, 3), (-1, 0), (0, 2), (1, 4), (2, -1)\\}$ dan $g = \\{(-1, 5), (0, -2), (2, 1), (3, 0), (4, 2)\\}$. Pasangkan setiap bentuk fungsi berikut dengan nilainya yang tepat!",
+                leftItems: [
+                    "Nilai $(g \\circ f)(-2)$",
+                    "Nilai $(f \\circ g)(2)$",
+                    "Nilai $(g \\circ f)(2)$",
+                    "Nilai $(f \\circ g)^{-1}(2)$"
+                ],
+                rightOptions: [
+                    { code: "A", label: "-1" },
+                    { code: "B", label: "0" },
+                    { code: "C", label: "2" },
+                    { code: "D", label: "4" },
+                    { code: "E", label: "5" },
+                    { code: "F", label: "3" }
+                ],
+                correct: ["B", "D", "E", "F"],
+                keyText: "B, D, E, F",
+                explanation: `<ul class="list-disc pl-5 space-y-1">
+                    <li>$(g \\circ f)(-2) = g(f(-2)) = g(3) = \\mathbf{0}$ <strong>(B)</strong>.</li>
+                    <li>$(f \\circ g)(2) = f(g(2)) = f(1) = \\mathbf{4}$ <strong>(D)</strong>.</li>
+                    <li>$(g \\circ f)(2) = g(f(2)) = g(-1) = \\mathbf{5}$ <strong>(E)</strong>.</li>
+                    <li>$(f \\circ g)(3) = f(g(3)) = f(0) = 2 \\implies (f \\circ g)^{-1}(2) = \\mathbf{3}$ <strong>(F)</strong>.</li>
+                </ul>`
+            },
+            {
+                id: 7,
+                category: "Komposisi Tiga Fungsi",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Diketahui $f(x) = 2x^2 - 3$, $g(x) = \\sqrt{x + 5}$, dan $h(x) = 4x - 1$. Rumus fungsi $((f \\circ g) \\circ h)(x)$ untuk $x \\ge 0$ adalah . . . .",
+                options: [
+                    "$8x + 7$",
+                    "$8x + 5$",
+                    "$8x + 1$",
+                    "$8x - 3$",
+                    "$2(4x + 4)^2 - 3$"
+                ],
+                correct: 1,
+                keyText: "B. 8x + 5",
+                explanation: `<p>$(f \\circ g)(x) = f(g(x)) = 2(\\sqrt{x + 5})^2 - 3 = 2(x + 5) - 3 = 2x + 7$.</p>
+                <p>Selanjutnya: $((f \\circ g) \\circ h)(x) = 2(4x - 1) + 7 = 8x - 2 + 7 = \\mathbf{8x + 5}$.</p>`
+            },
+            {
+                id: 8,
+                category: "Aplikasi Komposisi Dua Tahap",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Sebuah pabrik kertas memproduksi kertas melalui dua tahap. Mesin I mengolah bahan kayu $x$ (ton) menjadi bahan setengah jadi $m = f(x) = 0,8x - 1$. Mesin II mengolah $m$ menjadi kertas siap pakai $k = g(m) = 0,5m^2 + 2m$. Jika tersedia $10\\text{ ton}$ kayu, berapa ton kertas siap pakai yang dihasilkan?",
+                options: [
+                    "$28,5\\text{ ton}$",
+                    "$32,0\\text{ ton}$",
+                    "$38,5\\text{ ton}$",
+                    "$42,0\\text{ ton}$",
+                    "$45,5\\text{ ton}$"
+                ],
+                correct: 2,
+                keyText: "C. 38,5 ton",
+                explanation: `<p>Tahap 1: $m = f(10) = 0,8(10) - 1 = 7\\text{ ton}$.</p>
+                <p>Tahap 2: $k = g(7) = 0,5(7)^2 + 2(7) = 24,5 + 14 = \\mathbf{38,5\\text{ ton}}$.</p>`
+            },
+            {
+                id: 9,
+                category: "Invers Fungsi Kuadrat Terbatas",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Diketahui fungsi $f(x) = x^2 - 6x + 11$ untuk $x \\ge 3$. Rumus fungsi invers $f^{-1}(x)$ beserta daerah asalnya adalah . . . .",
+                options: [
+                    "$f^{-1}(x) = 3 - \\sqrt{x - 2}$, dengan $x \\ge 2$",
+                    "$f^{-1}(x) = 3 + \\sqrt{x - 2}$, dengan $x \\ge 2$",
+                    "$f^{-1}(x) = -3 + \\sqrt{x - 2}$, dengan $x \\ge 2$",
+                    "$f^{-1}(x) = 3 + \\sqrt{x + 2}$, dengan $x \\ge -2$",
+                    "$f^{-1}(x) = 3 - \\sqrt{x + 2}$, dengan $x \\ge -2$"
+                ],
+                correct: 1,
+                keyText: "B. f⁻¹(x) = 3 + √(x - 2), dengan x ≥ 2",
+                explanation: `<p>$y = (x - 3)^2 + 2 \\implies (x - 3)^2 = y - 2 \\implies x = 3 \\pm \\sqrt{y - 2}$.</p>
+                <p>Karena domain $f$ adalah $x \\ge 3$, pilih tanda positif: $f^{-1}(x) = 3 + \\sqrt{x - 2}$ dengan $x \\ge 2$.</p>`
+            },
+            {
+                id: 10,
+                category: "Sifat Invers Komposisi Fungsi",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Diketahui $f(x) = \\frac{3x + 1}{x - 2}$ (untuk $x \\ne 2$) dan $g^{-1}(x) = 4x - 5$. Nilai dari $(f \\circ g)^{-1}(4)$ adalah . . . .",
+                options: [
+                    "$-1$",
+                    "$3$",
+                    "$19$",
+                    "$31$",
+                    "$35$"
+                ],
+                correct: 3,
+                keyText: "D. 31",
+                explanation: `<p>Gunakan sifat $(f \\circ g)^{-1}(4) = g^{-1}(f^{-1}(4))$.</p>
+                <p>Misalkan $f^{-1}(4) = k \\implies f(k) = 4 \\implies \\frac{3k + 1}{k - 2} = 4 \\implies 3k + 1 = 4k - 8 \\implies k = 9$.</p>
+                <p>Substitusikan ke $g^{-1}(x)$: $g^{-1}(9) = 4(9) - 5 = 36 - 5 = \\mathbf{31}$.</p>`
+            },
+            {
+                id: 11,
+                category: "Apotema & Tali Busur Sejajar",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Diketahui jari-jari lingkaran $13\\text{ cm}$, panjang tali busur $AB = 24\\text{ cm}$, dan panjang tali busur $CD = 10\\text{ cm}$. Jika kedua tali busur terletak pada sisi yang berlawanan terhadap titik pusat $O$, jarak antara kedua tali busur tersebut ($EF$) adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 220 200" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="110" cy="100" r="65" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <line x1="50" y1="75" x2="170" y2="75" stroke="#1e293b" stroke-width="1.6"/>
+                        <line x1="85" y1="160" x2="135" y2="160" stroke="#1e293b" stroke-width="1.6"/>
+                        <line x1="110" y1="75" x2="110" y2="160" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3,2"/>
+                        <line x1="110" y1="100" x2="170" y2="75" stroke="#64748b" stroke-width="1.2"/>
+                        <line x1="110" y1="100" x2="135" y2="160" stroke="#64748b" stroke-width="1.2"/>
+                        <circle cx="110" cy="100" r="3" fill="#0f172a"/>
+                        <text x="38" y="75" font-size="11" font-weight="bold">A</text>
+                        <text x="174" y="75" font-size="11" font-weight="bold">B</text>
+                        <text x="73" y="164" font-size="11" font-weight="bold">C</text>
+                        <text x="139" y="164" font-size="11" font-weight="bold">D</text>
+                        <text x="98" y="104" font-size="11" font-weight="bold">O</text>
+                        <text x="114" y="71" font-size="10" font-weight="bold">E</text>
+                        <text x="114" y="156" font-size="10" font-weight="bold">F</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$7\\text{ cm}$",
+                    "$12\\text{ cm}$",
+                    "$15\\text{ cm}$",
+                    "$17\\text{ cm}$",
+                    "$19\\text{ cm}$"
+                ],
+                correct: 3,
+                keyText: "D. 17 cm",
+                explanation: `<ul class="list-disc pl-5 space-y-1">
+                    <li>Apotema $OE = \\sqrt{13^2 - 12^2} = \\sqrt{169 - 144} = 5\\text{ cm}$.</li>
+                    <li>Apotema $OF = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = 12\\text{ cm}$.</li>
+                    <li>Karena berseberangan terhadap pusat $O$, jarak $EF = 5 + 12 = \\mathbf{17\\text{ cm}}$.</li>
+                </ul>`
+            },
+            {
+                id: 12,
+                category: "Sudut Pusat & Keliling",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Perhatikan gambar lingkaran dengan titik pusat $O$ berikut. Diketahui besar $\\angle OAB = 25^\\circ$ dan $\\angle OCB = 35^\\circ$. Besar sudut pusat $\\angle AOC$ (yang menghadap busur kecil $AC$) adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 210 190" class="w-full max-w-[195px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="105" cy="95" r="70" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <line x1="105" y1="95" x2="44" y2="130" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="105" y1="95" x2="166" y2="130" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="44" y1="130" x2="105" y2="25" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="166" y1="130" x2="105" y2="25" stroke="#1e293b" stroke-width="1.5"/>
+                        <circle cx="105" cy="95" r="3" fill="#0f172a"/>
+                        <text x="105" y="19" font-size="11" font-weight="bold" text-anchor="middle">B</text>
+                        <text x="32" y="136" font-size="11" font-weight="bold">A</text>
+                        <text x="170" y="136" font-size="11" font-weight="bold">C</text>
+                        <text x="105" y="111" font-size="11" font-weight="bold" text-anchor="middle">O</text>
+                        <text x="61" y="116" font-size="9.5" font-weight="bold">25°</text>
+                        <text x="133" y="116" font-size="9.5" font-weight="bold">35°</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$60^\\circ$",
+                    "$90^\\circ$",
+                    "$120^\\circ$",
+                    "$130^\\circ$",
+                    "$150^\\circ$"
+                ],
+                correct: 2,
+                keyText: "C. 120°",
+                explanation: `<p>Tarik jari-jari $OB$. Karena $OA = OB = OC = r$, terbentuk dua segitiga sama kaki: $\\angle OBA = 25^\\circ$ dan $\\angle OBC = 35^\\circ$.</p>
+                <p>Maka $\\angle ABC = 25^\\circ + 35^\\circ = 60^\\circ$, sehingga sudut pusat $\\angle AOC = 2 \\times 60^\\circ = \\mathbf{120^\\circ}$.</p>`
+            },
+            {
+                id: 13,
+                category: "Sudut Luar Segi Empat Tali Busur",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Perhatikan segi empat tali busur $PQRS$ pada lingkaran berikut, dengan sisi $PQ$ diperpanjang hingga titik $T$. Jika diketahui besar $\\angle PSR = (3x + 12)^\\circ$ dan sudut luar $\\angle RQT = (5x - 18)^\\circ$, tentukan besar $\\angle PQR$!",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 250 185" class="w-full max-w-[230px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="95" cy="92" r="65" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <polygon points="45,134 145,134 152,62 62,36" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="145" y1="134" x2="225" y2="134" stroke="#1e293b" stroke-width="1.5"/>
+                        <text x="33" y="139" font-size="11" font-weight="bold">P</text>
+                        <text x="142" y="148" font-size="11" font-weight="bold">Q</text>
+                        <text x="229" y="138" font-size="11" font-weight="bold">T</text>
+                        <text x="157" y="61" font-size="11" font-weight="bold">R</text>
+                        <text x="51" y="32" font-size="11" font-weight="bold">S</text>
+                        <text x="64" y="55" font-size="9.5" font-weight="bold">(3x+12)°</text>
+                        <text x="154" y="126" font-size="9.5" font-weight="bold">(5x-18)°</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$57^\\circ$",
+                    "$63^\\circ$",
+                    "$117^\\circ$",
+                    "$123^\\circ$",
+                    "$135^\\circ$"
+                ],
+                correct: 3,
+                keyText: "D. 123°",
+                explanation: `<p>Sudut luar segi empat tali busur sama dengan sudut dalam di hadapan pelurusnya: $\\angle RQT = \\angle PSR$.</p>
+                <p>$5x - 18 = 3x + 12 \\implies 2x = 30 \\implies x = 15$.</p>
+                <p>Maka $\\angle RQT = 5(15) - 18 = 57^\\circ$, sehingga $\\angle PQR = 180^\\circ - 57^\\circ = \\mathbf{123^\\circ}$.</p>`
+            },
+            {
+                id: 14,
+                category: "Teorema Sudut Tembereng",
+                type: "tf",
+                typeLabel: "Benar / Salah (3 Pernyataan)",
+                text: "Perhatikan gambar lingkaran dengan garis singgung $PQ$ yang menyinggung lingkaran di titik $A$. Diketahui besar $\\angle BAQ = 64^\\circ$ dan $\\angle CAP = 48^\\circ$. Tentukan <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan berikut!",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 230 190" class="w-full max-w-[210px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="115" cy="85" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <line x1="25" y1="147" x2="205" y2="147" stroke="#1e293b" stroke-width="1.6"/>
+                        <polygon points="115,147 172,62 68,42" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                        <text x="15" y="151" font-size="11" font-weight="bold">P</text>
+                        <text x="115" y="162" font-size="11" font-weight="bold" text-anchor="middle">A</text>
+                        <text x="209" y="151" font-size="11" font-weight="bold">Q</text>
+                        <text x="177" y="61" font-size="11" font-weight="bold">B</text>
+                        <text x="57" y="38" font-size="11" font-weight="bold">C</text>
+                        <text x="136" y="141" font-size="9.5" font-weight="bold">64°</text>
+                        <text x="82" y="141" font-size="9.5" font-weight="bold">48°</text>
+                    </svg>
+                </div>`,
+                statements: [
+                    "Besar sudut $ACB = 64^\\circ$.",
+                    "Besar sudut $ABC = 48^\\circ$.",
+                    "Besar sudut $BAC = 78^\\circ$."
+                ],
+                correct: ["B", "B", "S"],
+                keyText: "Benar – Benar – Salah",
+                explanation: `<ul class="list-disc pl-5 space-y-1">
+                    <li>$\\angle ACB = \\angle BAQ = 64^\\circ$ (sama-sama menghadap busur $AB$) $\\rightarrow$ <strong>Benar</strong>.</li>
+                    <li>$\\angle ABC = \\angle CAP = 48^\\circ$ (sama-sama menghadap busur $AC$) $\\rightarrow$ <strong>Benar</strong>.</li>
+                    <li>$\\angle BAC = 180^\\circ - (48^\\circ + 64^\\circ) = 68^\\circ \\ne 78^\\circ$ $\\rightarrow$ <strong>Salah</strong>.</li>
+                </ul>`
+            },
+            {
+                id: 15,
+                category: "Garis Singgung Persekutuan Dalam",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Dua buah lingkaran masing-masing berpusat di $P$ dan $Q$ dengan panjang jari-jari $9\\text{ cm}$ dan $6\\text{ cm}$. Jika panjang garis singgung persekutuan dalam kedua lingkaran tersebut adalah $20\\text{ cm}$, jarak antara kedua titik pusat $P$ dan $Q$ adalah . . . .",
+                options: [
+                    "$21\\text{ cm}$",
+                    "$23\\text{ cm}$",
+                    "$25\\text{ cm}$",
+                    "$27\\text{ cm}$",
+                    "$29\\text{ cm}$"
+                ],
+                correct: 2,
+                keyText: "C. 25 cm",
+                explanation: `<p>$p = \\sqrt{d^2 + (R + r)^2} = \\sqrt{20^2 + (9 + 6)^2} = \\sqrt{400 + 225} = \\sqrt{625} = \\mathbf{25\\text{ cm}}$.</p>`
+            },
+            {
+                id: 16,
+                category: "Lingkaran Dalam Segitiga",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Perhatikan gambar lingkaran yang menyinggung ketiga sisi segitiga siku-siku $ABC$ berikut. Jika panjang sisi siku-siku $AB = 12\\text{ cm}$ dan $BC = 16\\text{ cm}$, hitunglah panjang jari-jari lingkaran dalam ($r$) dan luas daerah di luar lingkaran tetapi di dalam segitiga $ABC$! (Gunakan $\\pi = 3,14$)",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 220 175" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <polygon points="35,25 35,145 195,145" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <polyline points="35,133 47,133 47,145" fill="none" stroke="#475569" stroke-width="1.2"/>
+                        <circle cx="75" cy="105" r="40" fill="#0d9488" fill-opacity="0.12" stroke="#0d9488" stroke-width="1.6"/>
+                        <line x1="75" y1="105" x2="75" y2="145" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="3,2"/>
+                        <circle cx="75" cy="105" r="2.5" fill="#0f172a"/>
+                        <text x="22" y="27" font-size="11" font-weight="bold">A</text>
+                        <text x="22" y="152" font-size="11" font-weight="bold">B</text>
+                        <text x="199" y="152" font-size="11" font-weight="bold">C</text>
+                        <text x="79" y="128" font-size="10" font-weight="bold" fill="#0f766e">r</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$r = 3\\text{ cm}$ dan Luas $= 67,74\\text{ cm}^2$",
+                    "$r = 4\\text{ cm}$ dan Luas $= 45,76\\text{ cm}^2$",
+                    "$r = 4\\text{ cm}$ dan Luas $= 50,24\\text{ cm}^2$",
+                    "$r = 5\\text{ cm}$ dan Luas $= 17,50\\text{ cm}^2$",
+                    "$r = 6\\text{ cm}$ dan Luas $= 45,76\\text{ cm}^2$"
+                ],
+                correct: 1,
+                keyText: "B. r = 4 cm dan Luas = 45,76 cm²",
+                explanation: `<p>$AC = \\sqrt{12^2 + 16^2} = 20\\text{ cm}$, $L_{\\triangle} = \\frac{1}{2}(12)(16) = 96\\text{ cm}^2$, dan $s = \\frac{12+16+20}{2} = 24\\text{ cm}$.</p>
+                <p>Jari-jari $r = \\frac{L_{\\triangle}}{s} = \\frac{96}{24} = \\mathbf{4\\text{ cm}}$. Luas daerah sisa $= 96 - 3,14(4^2) = 96 - 50,24 = \\mathbf{45,76\\text{ cm}^2}$.</p>`
+            },
+            {
+                id: 17,
+                category: "Lingkaran Bersinggungan dalam Persegi",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Di dalam persegi $PQRS$ bersisi $10\\text{ cm}$ terdapat seperempat lingkaran yang berpusat di titik $P$ dengan jari-jari $10\\text{ cm}$, serta sebuah lingkaran kecil berjari-jari $r$ yang menyinggung sisi $QR$, sisi $RS$, dan busur seperempat lingkaran tersebut. Panjang jari-jari $r$ adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 210 200" class="w-full max-w-[190px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <rect x="30" y="20" width="150" height="150" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <path d="M 30 20 A 150 150 0 0 1 180 170" fill="#cbd5e1" fill-opacity="0.35" stroke="#1e293b" stroke-width="1.6"/>
+                        <circle cx="154.3" cy="45.7" r="25.7" fill="#0d9488" fill-opacity="0.2" stroke="#0f766e" stroke-width="1.6"/>
+                        <line x1="154.3" y1="45.7" x2="180" y2="45.7" stroke="#0f766e" stroke-width="1.2"/>
+                        <text x="19" y="175" font-size="11" font-weight="bold">P</text>
+                        <text x="184" y="175" font-size="11" font-weight="bold">Q</text>
+                        <text x="184" y="22" font-size="11" font-weight="bold">R</text>
+                        <text x="19" y="22" font-size="11" font-weight="bold">S</text>
+                        <text x="163" y="42" font-size="10" font-weight="bold" fill="#0f766e">r</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$10(2 - \\sqrt{2})\\text{ cm}$",
+                    "$10(3 - 2\\sqrt{2})\\text{ cm}$",
+                    "$5(3 - 2\\sqrt{2})\\text{ cm}$",
+                    "$10(\\sqrt{2} - 1)\\text{ cm}$",
+                    "$5(\\sqrt{2} - 1)\\text{ cm}$"
+                ],
+                correct: 1,
+                keyText: "B. 10(3 - 2√2) cm",
+                explanation: `<p>Diagonal $PR = 10\\sqrt{2}$, dan $PR = (10 + r) + r\\sqrt{2}$.</p>
+                <p>$$10 + r(1 + \\sqrt{2}) = 10\\sqrt{2} \\implies r = \\frac{10(\\sqrt{2} - 1)}{\\sqrt{2} + 1} = 10(\\sqrt{2} - 1)^2 = \\mathbf{10(3 - 2\\sqrt{2})\\text{ cm}}$$</p>`
+            },
+            {
+                id: 18,
+                category: "Sabuk Lilitan Tiga Pipa",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Tiga buah pipa paralon berbentuk tabung dengan jari-jari masing-masing $14\\text{ cm}$ diikat erat menggunakan tali seperti tampak pada penampang berikut. Jika $\\pi = \\frac{22}{7}$, panjang tali minimal untuk satu kali lilitan adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 210 190" class="w-full max-w-[190px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="71" cy="130" r="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+                        <circle cx="139" cy="130" r="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+                        <circle cx="105" cy="71.1" r="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+                        <line x1="71" y1="164" x2="139" y2="164" stroke="#0f766e" stroke-width="2.2"/>
+                        <line x1="41.6" y1="113" x2="75.6" y2="54.1" stroke="#0f766e" stroke-width="2.2"/>
+                        <line x1="168.4" y1="113" x2="134.4" y2="54.1" stroke="#0f766e" stroke-width="2.2"/>
+                        <path d="M 75.6 54.1 A 34 34 0 0 1 134.4 54.1" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+                        <path d="M 41.6 113 A 34 34 0 0 0 71 164" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+                        <path d="M 139 164 A 34 34 0 0 0 168.4 113" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+                    </svg>
+                </div>`,
+                options: [
+                    "$130\\text{ cm}$",
+                    "$158\\text{ cm}$",
+                    "$172\\text{ cm}$",
+                    "$186\\text{ cm}$",
+                    "$216\\text{ cm}$"
+                ],
+                correct: 2,
+                keyText: "C. 172 cm",
+                explanation: `<p>$P_{\\text{tali}} = 3d + 2\\pi r = 3(28) + 2 \\times \\frac{22}{7} \\times 14 = 84 + 88 = \\mathbf{172\\text{ cm}}$.</p>`
+            },
+            {
+                id: 19,
+                category: "Kuasa Titik Tali Busur Berpotongan",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Pada sebuah lingkaran, tali busur $AB$ dan tali busur $CD$ berpotongan di dalam lingkaran pada titik $E$. Diketahui panjang $AE = 8\\text{ cm}$, $EB = 6\\text{ cm}$, dan $CE = 4\\text{ cm}$. Panjang tali busur $CD$ seluruhnya adalah . . . .",
+                options: [
+                    "$10\\text{ cm}$",
+                    "$12\\text{ cm}$",
+                    "$14\\text{ cm}$",
+                    "$16\\text{ cm}$",
+                    "$18\\text{ cm}$"
+                ],
+                correct: 3,
+                keyText: "D. 16 cm",
+                explanation: `<p>$AE \\times EB = CE \\times ED \\implies 8 \\times 6 = 4 \\times ED \\implies ED = 12\\text{ cm}$.</p>
+                <p>Panjang $CD$ seluruhnya $= CE + ED = 4 + 12 = \\mathbf{16\\text{ cm}}$.</p>`
+            },
+            {
+                id: 20,
+                category: "Sudut Garis Singgung & Sekan",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Garis $PA$ menyinggung lingkaran di titik $A$, sedangkan garis $PC$ memotong lingkaran di titik $B$ dan $C$. Jika besar $\\angle APC = 32^\\circ$ dan ukuran sudut pusat busur kecil $AB$ adalah $74^\\circ$, besar sudut keliling $\\angle BAC$ adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 260 180" class="w-full max-w-[230px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="95" cy="95" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <line x1="235" y1="145" x2="115" y2="36.3" stroke="#1e293b" stroke-width="1.6"/>
+                        <line x1="235" y1="145" x2="35" y2="110" stroke="#1e293b" stroke-width="1.6"/>
+                        <circle cx="95" cy="95" r="2.8" fill="#0f172a"/>
+                        <text x="112" y="29" font-size="11" font-weight="bold">A</text>
+                        <text x="148" y="141" font-size="11" font-weight="bold">B</text>
+                        <text x="23" y="113" font-size="11" font-weight="bold">C</text>
+                        <text x="239" y="149" font-size="11" font-weight="bold">P</text>
+                        <text x="84" y="98" font-size="11" font-weight="bold">O</text>
+                        <text x="195" y="133" font-size="10" font-weight="bold">32°</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$37^\\circ$",
+                    "$69^\\circ$",
+                    "$74^\\circ$",
+                    "$106^\\circ$",
+                    "$138^\\circ$"
+                ],
+                correct: 2,
+                keyText: "C. 74°",
+                explanation: `<p>$32^\\circ = \\frac{1}{2}(\\text{busur } AC - 74^\\circ) \\implies \\text{busur } AC = 138^\\circ$.</p>
+                <p>Maka $\\text{busur } BC = 360^\\circ - (74^\\circ + 138^\\circ) = 148^\\circ$, sehingga $\\angle BAC = \\frac{1}{2} \\times 148^\\circ = \\mathbf{74^\\circ}$.</p>`
+            },
+            {
+                id: 21,
+                category: "Panjang Busur & Luas Juring",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Pada sebuah lingkaran berpusat di $O$ dengan jari-jari $14\\text{ cm}$, terdapat juring $AOB$ dengan besar sudut pusat $\\angle AOB = 45^\\circ$. Jika $\\pi = \\frac{22}{7}$, tentukan panjang busur $AB$ dan luas juring $AOB$!",
+                options: [
+                    "Panjang busur $11\\text{ cm}$ dan luas juring $77\\text{ cm}^2$",
+                    "Panjang busur $22\\text{ cm}$ dan luas juring $77\\text{ cm}^2$",
+                    "Panjang busur $22\\text{ cm}$ dan luas juring $154\\text{ cm}^2$",
+                    "Panjang busur $11\\text{ cm}$ dan luas juring $154\\text{ cm}^2$",
+                    "Panjang busur $44\\text{ cm}$ dan luas juring $308\\text{ cm}^2$"
+                ],
+                correct: 0,
+                keyText: "A. Panjang busur 11 cm dan luas juring 77 cm²",
+                explanation: `<p>Proporsi sudut: $\\frac{45^\\circ}{360^\\circ} = \\frac{1}{8}$.</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>Panjang busur $AB = \\frac{1}{8} \\times 2 \\times \\frac{22}{7} \\times 14 = \\mathbf{11\\text{ cm}}$.</li>
+                    <li>Luas juring $AOB = \\frac{1}{8} \\times \\frac{22}{7} \\times 14^2 = \\mathbf{77\\text{ cm}^2}$.</li>
+                </ul>`
+            },
+            {
+                id: 22,
+                category: "Sudut Keliling Menghadap Busur Sama",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Titik $K, L, M,$ dan $N$ terletak pada keliling lingkaran. Diketahui $\\angle KLN = (2x + 10)^\\circ$ dan $\\angle KMN = (3x - 15)^\\circ$. Jika kedua sudut keliling tersebut menghadap busur $KN$ yang sama, besar $\\angle KLN$ adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 210 175" class="w-full max-w-[190px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="105" cy="88" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <line x1="52" y1="118" x2="78" y2="32" stroke="#1e293b" stroke-width="1.4"/>
+                        <line x1="158" y1="118" x2="78" y2="32" stroke="#1e293b" stroke-width="1.4"/>
+                        <line x1="52" y1="118" x2="136" y2="34" stroke="#1e293b" stroke-width="1.4"/>
+                        <line x1="158" y1="118" x2="136" y2="34" stroke="#1e293b" stroke-width="1.4"/>
+                        <text x="41" y="122" font-size="11" font-weight="bold">K</text>
+                        <text x="162" y="122" font-size="11" font-weight="bold">N</text>
+                        <text x="74" y="25" font-size="11" font-weight="bold">L</text>
+                        <text x="138" y="27" font-size="11" font-weight="bold">M</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$45^\\circ$",
+                    "$50^\\circ$",
+                    "$55^\\circ$",
+                    "$60^\\circ$",
+                    "$65^\\circ$"
+                ],
+                correct: 3,
+                keyText: "D. 60°",
+                explanation: `<p>$\\angle KLN = \\angle KMN \\implies 2x + 10 = 3x - 15 \\implies x = 25$.</p>
+                <p>Maka $\\angle KLN = 2(25) + 10 = \\mathbf{60^\\circ}$.</p>`
+            },
+            {
+                id: 23,
+                category: "Segi Empat Tali Busur",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Pada segi empat tali busur $ABCD$, perbandingan besar sudut $\\angle A : \\angle C = 2 : 7$ dan besar $\\angle B = 84^\\circ$. Besar sudut $\\angle D$ adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 210 175" class="w-full max-w-[190px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="105" cy="88" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <polygon points="52,118 148,132 162,56 64,34" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                        <text x="40" y="122" font-size="11" font-weight="bold">A</text>
+                        <text x="150" y="145" font-size="11" font-weight="bold">B</text>
+                        <text x="167" y="57" font-size="11" font-weight="bold">C</text>
+                        <text x="52" y="30" font-size="11" font-weight="bold">D</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$76^\\circ$",
+                    "$84^\\circ$",
+                    "$96^\\circ$",
+                    "$104^\\circ$",
+                    "$140^\\circ$"
+                ],
+                correct: 2,
+                keyText: "C. 96°",
+                explanation: `<p>Sudut yang berhadapan pada segi empat tali busur berjumlah $180^\\circ$: $\\angle B + \\angle D = 180^\\circ \\implies \\angle D = 180^\\circ - 84^\\circ = \\mathbf{96^\\circ}$.</p>`
+            },
+            {
+                id: 24,
+                category: "Sudut Keliling & Sudut Pusat",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Titik $A, B,$ dan $C$ terletak pada lingkaran berpusat di $O$. Jika besar sudut pusat kecil $\\angle AOC = 130^\\circ$ dan titik $B$ terletak pada busur besar $AC$, besar sudut keliling $\\angle ABC$ adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 210 180" class="w-full max-w-[190px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="105" cy="92" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <line x1="105" y1="92" x2="50" y2="122" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="105" y1="92" x2="160" y2="122" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="50" y1="122" x2="105" y2="30" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="160" y1="122" x2="105" y2="30" stroke="#1e293b" stroke-width="1.5"/>
+                        <circle cx="105" cy="92" r="2.8" fill="#0f172a"/>
+                        <text x="38" y="126" font-size="11" font-weight="bold">A</text>
+                        <text x="164" y="126" font-size="11" font-weight="bold">C</text>
+                        <text x="105" y="23" font-size="11" font-weight="bold" text-anchor="middle">B</text>
+                        <text x="105" y="107" font-size="11" font-weight="bold" text-anchor="middle">O</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$50^\\circ$",
+                    "$65^\\circ$",
+                    "$115^\\circ$",
+                    "$130^\\circ$",
+                    "$230^\\circ$"
+                ],
+                correct: 1,
+                keyText: "B. 65°",
+                explanation: `<p>$\\angle ABC = \\frac{1}{2} \\times \\angle AOC = \\frac{1}{2} \\times 130^\\circ = \\mathbf{65^\\circ}$.</p>`
+            },
+            {
+                id: 25,
+                category: "Panjang Tali Busur dengan Apotema",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Sebuah lingkaran memiliki jari-jari $25\\text{ cm}$. Jika jarak sebuah tali busur dari titik pusat lingkaran (panjang apotema) adalah $7\\text{ cm}$, panjang tali busur tersebut adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 210 175" class="w-full max-w-[190px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="105" cy="88" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <line x1="50" y1="58" x2="160" y2="58" stroke="#1e293b" stroke-width="1.6"/>
+                        <line x1="105" y1="58" x2="105" y2="88" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3,2"/>
+                        <line x1="105" y1="88" x2="160" y2="58" stroke="#64748b" stroke-width="1.2"/>
+                        <circle cx="105" cy="88" r="2.8" fill="#0f172a"/>
+                        <text x="105" y="102" font-size="11" font-weight="bold" text-anchor="middle">O</text>
+                        <text x="110" y="76" font-size="10" font-weight="bold" fill="#0f766e">7</text>
+                        <text x="135" y="81" font-size="10" font-weight="bold" fill="#475569">25</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$24\\text{ cm}$",
+                    "$32\\text{ cm}$",
+                    "$40\\text{ cm}$",
+                    "$48\\text{ cm}$",
+                    "$50\\text{ cm}$"
+                ],
+                correct: 3,
+                keyText: "D. 48 cm",
+                explanation: `<p>Setengah tali busur $= \\sqrt{25^2 - 7^2} = \\sqrt{625 - 49} = 24\\text{ cm}$. Panjang tali busur $= 2 \\times 24 = \\mathbf{48\\text{ cm}}$.</p>`
+            },
+            {
+                id: 26,
+                category: "Sudut Dua Tali Busur Berpotongan di Dalam",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Tali busur $PQ$ dan $RS$ berpotongan di dalam lingkaran di titik $T$. Jika besar busur $PR = 68^\\circ$ dan busur $QS = 92^\\circ$, besar sudut $\\angle PTR$ adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 210 175" class="w-full max-w-[190px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="105" cy="88" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <line x1="55" y1="52" x2="162" y2="116" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="52" y1="118" x2="158" y2="48" stroke="#1e293b" stroke-width="1.5"/>
+                        <circle cx="106" cy="84" r="2.5" fill="#0f172a"/>
+                        <text x="44" y="50" font-size="11" font-weight="bold">P</text>
+                        <text x="165" y="122" font-size="11" font-weight="bold">Q</text>
+                        <text x="41" y="124" font-size="11" font-weight="bold">R</text>
+                        <text x="162" y="47" font-size="11" font-weight="bold">S</text>
+                        <text x="106" y="77" font-size="11" font-weight="bold" text-anchor="middle">T</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$68^\\circ$",
+                    "$74^\\circ$",
+                    "$80^\\circ$",
+                    "$92^\\circ$",
+                    "$100^\\circ$"
+                ],
+                correct: 2,
+                keyText: "C. 80°",
+                explanation: `<p>$\\angle PTR = \\frac{1}{2}(68^\\circ + 92^\\circ) = \\frac{1}{2}(160^\\circ) = \\mathbf{80^\\circ}$.</p>`
+            },
+            {
+                id: 27,
+                category: "Panjang Garis Singgung Lingkaran",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Titik $A$ terletak di luar lingkaran berpusat di $O$ dengan jari-jari $9\\text{ cm}$. Jika jarak $OA = 15\\text{ cm}$, panjang garis singgung yang ditarik dari titik $A$ ke lingkaran tersebut adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 230 160" class="w-full max-w-[205px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="80" cy="85" r="45" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <line x1="80" y1="85" x2="195" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+                        <line x1="80" y1="85" x2="96.9" y2="43.3" stroke="#0d9488" stroke-width="1.5"/>
+                        <line x1="195" y1="85" x2="96.9" y2="43.3" stroke="#1e293b" stroke-width="1.6"/>
+                        <circle cx="80" cy="85" r="2.8" fill="#0f172a"/>
+                        <text x="68" y="89" font-size="11" font-weight="bold">O</text>
+                        <text x="199" y="89" font-size="11" font-weight="bold">A</text>
+                        <text x="95" y="37" font-size="11" font-weight="bold">T</text>
+                        <text x="138" y="99" font-size="10" font-weight="bold" fill="#475569">15</text>
+                        <text x="80" y="64" font-size="10" font-weight="bold" fill="#0f766e">9</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$6\\text{ cm}$",
+                    "$8\\text{ cm}$",
+                    "$10\\text{ cm}$",
+                    "$12\\text{ cm}$",
+                    "$18\\text{ cm}$"
+                ],
+                correct: 3,
+                keyText: "D. 12 cm",
+                explanation: `<p>$AT = \\sqrt{OA^2 - OT^2} = \\sqrt{15^2 - 9^2} = \\sqrt{225 - 81} = \\sqrt{144} = \\mathbf{12\\text{ cm}}$.</p>`
+            },
+            {
+                id: 28,
+                category: "Garis Singgung Persekutuan Luar",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Dua lingkaran memiliki jari-jari $18\\text{ cm}$ dan $6\\text{ cm}$. Jika panjang garis singgung persekutuan luar kedua lingkaran tersebut adalah $16\\text{ cm}$, jarak antara kedua pusat lingkaran adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 250 155" class="w-full max-w-[225px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="70" cy="80" r="46" fill="none" stroke="#1e293b" stroke-width="1.7"/>
+                        <circle cx="185" cy="80" r="18" fill="none" stroke="#1e293b" stroke-width="1.7"/>
+                        <line x1="70" y1="34" x2="185" y2="62" stroke="#0d9488" stroke-width="1.6"/>
+                        <line x1="70" y1="80" x2="185" y2="80" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+                        <circle cx="70" cy="80" r="2.5" fill="#0f172a"/>
+                        <circle cx="185" cy="80" r="2.5" fill="#0f172a"/>
+                        <text x="70" y="96" font-size="10" font-weight="bold" text-anchor="middle">P (R=18)</text>
+                        <text x="185" y="110" font-size="10" font-weight="bold" text-anchor="middle">Q (r=6)</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$18\\text{ cm}$",
+                    "$20\\text{ cm}$",
+                    "$22\\text{ cm}$",
+                    "$24\\text{ cm}$",
+                    "$26\\text{ cm}$"
+                ],
+                correct: 1,
+                keyText: "B. 20 cm",
+                explanation: `<p>$p = \\sqrt{l^2 + (R - r)^2} = \\sqrt{16^2 + (18 - 6)^2} = \\sqrt{256 + 144} = \\sqrt{400} = \\mathbf{20\\text{ cm}}$.</p>`
+            },
+            {
+                id: 29,
+                category: "Layang-Layang Garis Singgung",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Garis $PA$ dan $PB$ menyinggung lingkaran berpusat di $O$ masing-masing di titik $A$ dan $B$. Jika besar $\\angle APB = 52^\\circ$, besar sudut pusat $\\angle AOB$ adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 230 165" class="w-full max-w-[205px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="135" cy="85" r="42" fill="none" stroke="#1e293b" stroke-width="1.7"/>
+                        <line x1="32" y1="85" x2="122.4" y2="44.6" stroke="#1e293b" stroke-width="1.6"/>
+                        <line x1="32" y1="85" x2="122.4" y2="125.4" stroke="#1e293b" stroke-width="1.6"/>
+                        <line x1="135" y1="85" x2="122.4" y2="44.6" stroke="#0d9488" stroke-width="1.4"/>
+                        <line x1="135" y1="85" x2="122.4" y2="125.4" stroke="#0d9488" stroke-width="1.4"/>
+                        <circle cx="135" cy="85" r="2.8" fill="#0f172a"/>
+                        <text x="20" y="89" font-size="11" font-weight="bold">P</text>
+                        <text x="141" y="89" font-size="11" font-weight="bold">O</text>
+                        <text x="122" y="38" font-size="11" font-weight="bold" text-anchor="middle">A</text>
+                        <text x="122" y="139" font-size="11" font-weight="bold" text-anchor="middle">B</text>
+                        <text x="58" y="81" font-size="10" font-weight="bold">52°</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$52^\\circ$",
+                    "$64^\\circ$",
+                    "$104^\\circ$",
+                    "$128^\\circ$",
+                    "$142^\\circ$"
+                ],
+                correct: 3,
+                keyText: "D. 128°",
+                explanation: `<p>$\\angle AOB = 180^\\circ - \\angle APB = 180^\\circ - 52^\\circ = \\mathbf{128^\\circ}$.</p>`
+            },
+            {
+                id: 30,
+                category: "Garis Sekan Berpotongan di Luar",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Dari titik $P$ di luar lingkaran ditarik garis sekan $PAB$ (memotong lingkaran di $A$ dan $B$) serta garis sekan $PCD$ (memotong lingkaran di $C$ dan $D$). Jika $PA = 4\\text{ cm}$, $AB = 8\\text{ cm}$, dan $PC = 3\\text{ cm}$, panjang $PD$ adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 250 175" class="w-full max-w-[225px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="145" cy="88" r="55" fill="none" stroke="#1e293b" stroke-width="1.7"/>
+                        <line x1="28" y1="128" x2="215" y2="38" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="28" y1="128" x2="215" y2="118" stroke="#1e293b" stroke-width="1.5"/>
+                        <text x="17" y="132" font-size="11" font-weight="bold">P</text>
+                        <text x="92" y="86" font-size="10" font-weight="bold">A</text>
+                        <text x="168" y="50" font-size="10" font-weight="bold">B</text>
+                        <text x="90" y="136" font-size="10" font-weight="bold">C</text>
+                        <text x="195" y="130" font-size="10" font-weight="bold">D</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$12\\text{ cm}$",
+                    "$14\\text{ cm}$",
+                    "$16\\text{ cm}$",
+                    "$18\\text{ cm}$",
+                    "$20\\text{ cm}$"
+                ],
+                correct: 2,
+                keyText: "C. 16 cm",
+                explanation: `<p>$PA \\times PB = PC \\times PD \\implies 4 \\times (4 + 8) = 3 \\times PD \\implies 48 = 3 \\cdot PD \\implies PD = \\mathbf{16\\text{ cm}}$.</p>`
+            },
+            {
+                id: 31,
+                category: "Komposisi Fungsi Linear & Kuadrat",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Diketahui $f(x) = 2x + 3$ dan $g(x) = x^2 - 1$. Rumus fungsi $(f \\circ g)(x)$ adalah . . . .",
+                options: [
+                    "$2x^2 + 3$",
+                    "$2x^2 + 1$",
+                    "$4x^2 + 12x + 8$",
+                    "$4x^2 + 8$",
+                    "$x^2 + 2x + 2$"
+                ],
+                correct: 1,
+                keyText: "B. 2x² + 1",
+                explanation: `<p>$(f \\circ g)(x) = 2(x^2 - 1) + 3 = 2x^2 - 2 + 3 = \\mathbf{2x^2 + 1}$.</p>`
+            },
+            {
+                id: 32,
+                category: "Fungsi Invers Rasional",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Jika $f(x) = \\frac{5x - 2}{x + 3}$ untuk $x \\ne -3$, maka nilai $f^{-1}(3)$ adalah . . . .",
+                options: [
+                    "$3$",
+                    "$4$",
+                    "$\\frac{11}{2}$",
+                    "$6$",
+                    "$\\frac{13}{2}$"
+                ],
+                correct: 2,
+                keyText: "C. 11/2",
+                explanation: `<p>$f(k) = 3 \\implies \\frac{5k - 2}{k + 3} = 3 \\implies 5k - 2 = 3k + 9 \\implies 2k = 11 \\implies k = \\mathbf{\\frac{11}{2}}$.</p>`
+            },
+            {
+                id: 33,
+                category: "Daerah Asal Fungsi Komposisi",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Diketahui $f(x) = \\sqrt{x - 2}$ dan $g(x) = 3x + 1$. Daerah asal fungsi komposisi $(f \\circ g)(x)$ adalah . . . .",
+                options: [
+                    "$\\{x \\mid x \\ge 2, x \\in \\mathbb{R}\\}$",
+                    "$\\{x \\mid x \\ge \\frac{1}{3}, x \\in \\mathbb{R}\\}$",
+                    "$\\{x \\mid x \\ge 1, x \\in \\mathbb{R}\\}$",
+                    "$\\{x \\mid x \\le \\frac{1}{3}, x \\in \\mathbb{R}\\}$",
+                    "$\\{x \\mid x \\ne \\frac{1}{3}, x \\in \\mathbb{R}\\}$"
+                ],
+                correct: 1,
+                keyText: "B. {x | x ≥ 1/3, x ∈ R}",
+                explanation: `<p>$(f \\circ g)(x) = \\sqrt{(3x + 1) - 2} = \\sqrt{3x - 1}$. Syarat akar: $3x - 1 \\ge 0 \\implies x \\ge \\frac{1}{3}$.</p>`
+            },
+            {
+                id: 34,
+                category: "Aplikasi Fungsi Invers (Tarif Sewa)",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Tarif sewa sepeda listrik di taman wisata terdiri atas biaya awal $\\text{Rp}10.000,00$ ditambah $\\text{Rp}4.000,00$ per jam. Jika total biaya sewa selama $t$ jam adalah $C(t) = 4.000t + 10.000$, rumus lama waktu sewa $t$ sebagai fungsi dari biaya $C$ adalah . . . .",
+                options: [
+                    "$t(C) = \\frac{C + 10.000}{4.000}$",
+                    "$t(C) = \\frac{C - 10.000}{4.000}$",
+                    "$t(C) = 4.000C - 10.000$",
+                    "$t(C) = \\frac{C - 4.000}{10.000}$",
+                    "$t(C) = \\frac{10.000 - C}{4.000}$"
+                ],
+                correct: 1,
+                keyText: "B. t(C) = (C - 10.000)/4.000",
+                explanation: `<p>$C = 4.000t + 10.000 \\implies 4.000t = C - 10.000 \\implies t(C) = \\mathbf{\\frac{C - 10.000}{4.000}}$.</p>`
+            },
+            {
+                id: 35,
+                category: "Gabungan Sudut Keliling & Tali Busur",
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                text: "Titik $A, B, C,$ dan $D$ terletak pada lingkaran berpusat di $O$. Diketahui $\\angle AOB = 80^\\circ$ dan $\\angle COD = 50^\\circ$, dengan busur $AB$ dan busur $CD$ saling lepas. Jika titik $E$ terletak di dalam lingkaran tempat perpotongan tali busur $AD$ dan $BC$, besar $\\angle AEB$ adalah . . . .",
+                svg: `<div class="flex justify-center">
+                    <svg viewBox="0 0 210 175" class="w-full max-w-[190px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                        <circle cx="105" cy="88" r="60" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                        <line x1="52" y1="118" x2="58" y2="48" stroke="#1e293b" stroke-width="1.4"/>
+                        <line x1="158" y1="118" x2="152" y2="48" stroke="#1e293b" stroke-width="1.4"/>
+                        <line x1="58" y1="48" x2="158" y2="118" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="52" y1="118" x2="152" y2="48" stroke="#1e293b" stroke-width="1.5"/>
+                        <circle cx="105" cy="83" r="2.5" fill="#0f172a"/>
+                        <text x="40" y="122" font-size="11" font-weight="bold">A</text>
+                        <text x="162" y="122" font-size="11" font-weight="bold">B</text>
+                        <text x="156" y="45" font-size="11" font-weight="bold">C</text>
+                        <text x="46" y="45" font-size="11" font-weight="bold">D</text>
+                        <text x="105" y="75" font-size="11" font-weight="bold" text-anchor="middle">E</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "$30^\\circ$",
+                    "$50^\\circ$",
+                    "$65^\\circ$",
+                    "$80^\\circ$",
+                    "$130^\\circ$"
+                ],
+                correct: 2,
+                keyText: "C. 65°",
+                explanation: `<p>$\\angle AEB = \\frac{1}{2}(\\text{busur } AB + \\text{busur } CD) = \\frac{1}{2}(80^\\circ + 50^\\circ) = \\mathbf{65^\\circ}$.</p>`
+            }
+        ];
+
+        // ==================== STATE APLIKASI ====================
+        let state = {
+            currentIndex: 0,
+            answers: {}, // { [questionId]: { value: any, isCorrect: boolean, submitted: boolean } }
+            tempSelection: {} // Menyimpan pilihan sementara untuk soal complex sebelum klik Periksa
+        };
+
+        // ==================== SINKRONISASI CLOUD PERSISTENCE ====================
+        function setSyncBadge(status, text) {
+            const el = document.getElementById('syncStatus');
+            if (!el) return;
+            if (status === 'saved') {
+                el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> ${text}`;
+            } else if (status === 'saving') {
+                el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> ${text}`;
+            } else {
+                el.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span> ${text}`;
+            }
+        }
+
+        async function saveStateToCloud() {
+            if (!currentUser || !docRef) return;
+            setSyncBadge('saving', 'Menyimpan progres...');
+            try {
+                await setDoc(docRef, {
+                    currentIndex: state.currentIndex,
+                    answersJson: JSON.stringify(state.answers),
+                    updatedAt: Date.now()
+                }, { merge: true });
+                setSyncBadge('saved', 'Progres tersimpan otomatis');
+            } catch (err) {
+                console.error("Gagal menyimpan ke cloud:", err);
+                setSyncBadge('offline', 'Mode offline (menunggu koneksi)');
+            }
+        }
+
+        async function initPersistence() {
+            if (!auth || !db) {
+                setSyncBadge('offline', 'Siap dikerjakan');
+                renderAll();
+                return;
+            }
+
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.error("Auth error:", err);
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                if (!user) return;
+                currentUser = user;
+                docRef = doc(db, 'artifacts', appId, 'users', user.uid, 'quizProgress', 'matematika11_v1');
+
+                onSnapshot(docRef, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (typeof data.currentIndex === 'number' && data.currentIndex >= 0 && data.currentIndex < QUESTIONS.length) {
+                            state.currentIndex = data.currentIndex;
+                        }
+                        if (data.answersJson) {
+                            try {
+                                state.answers = JSON.parse(data.answersJson);
+                            } catch (e) {
+                                console.error("Parse error:", e);
+                            }
+                        }
+                    }
+                    setSyncBadge('saved', 'Progres tersimpan otomatis');
+                    renderAll();
+                }, (error) => {
+                    console.error("Snapshot error:", error);
+                    setSyncBadge('offline', 'Koneksi terputus (data aman)');
+                    renderAll();
+                });
+            });
+        }
+
+        // ==================== RENDERING UI ====================
+        function renderAll() {
+            renderStats();
+            renderNavGrid();
+            renderCurrentQuestion();
+        }
+
+        function renderStats() {
+            const total = QUESTIONS.length;
+            let answeredCount = 0;
+            let correctCount = 0;
+
+            QUESTIONS.forEach(q => {
+                const ans = state.answers[q.id];
+                if (ans && ans.submitted) {
+                    answeredCount++;
+                    if (ans.isCorrect) correctCount++;
+                }
+            });
+
+            const score = Math.round((correctCount / total) * 100);
+            const pct = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('statAnswered').textContent = `${answeredCount}/${total}`;
+            document.getElementById('statCorrect').textContent = `${correctCount}`;
+            document.getElementById('statScore').textContent = `${score}`;
+            document.getElementById('progressPercent').textContent = `${pct}%`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById('navGrid');
+            grid.innerHTML = '';
+
+            QUESTIONS.forEach((q, idx) => {
+                const ans = state.answers[q.id];
+                const isActive = idx === state.currentIndex;
+
+                let btnClass = "h-10 rounded-xl font-bold text-xs transition flex items-center justify-center border ";
+                if (ans && ans.submitted) {
+                    btnClass += ans.isCorrect
+                        ? "bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600 "
+                        : "bg-rose-500 text-white border-rose-600 hover:bg-rose-600 ";
+                } else {
+                    btnClass += "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 ";
+                }
+
+                if (isActive) {
+                    btnClass += "ring-2 ring-offset-1 ring-teal-700 scale-105 ";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = btnClass;
+                btn.textContent = q.id;
+                btn.onclick = () => {
+                    state.currentIndex = idx;
+                    renderAll();
+                    saveStateToCloud();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderCurrentQuestion() {
+            const q = QUESTIONS[state.currentIndex];
+            const saved = state.answers[q.id];
+
+            document.getElementById('qNumberBadge').textContent = `Soal ${q.id}`;
+            document.getElementById('qCategoryBadge').textContent = q.category;
+            document.getElementById('qTypeBadge').textContent = q.typeLabel;
+            document.getElementById('qText').innerHTML = q.text;
+            document.getElementById('navIndicator').textContent = `${state.currentIndex + 1} dari ${QUESTIONS.length}`;
+
+            // Tombol Prev / Next
+            document.getElementById('btnPrev').disabled = state.currentIndex === 0;
+            document.getElementById('btnNext').disabled = state.currentIndex === QUESTIONS.length - 1;
+
+            // Ilustrasi
+            const illusEl = document.getElementById('qIllustration');
+            if (q.svg) {
+                illusEl.innerHTML = q.svg;
+                illusEl.classList.remove('hidden');
+            } else {
+                illusEl.innerHTML = '';
+                illusEl.classList.add('hidden');
+            }
+
+            // Opsi Jawaban
+            const optionsArea = document.getElementById('qOptionsArea');
+            const submitRow = document.getElementById('qSubmitRow');
+            optionsArea.innerHTML = '';
+            submitRow.classList.add('hidden');
+
+            if (q.type === 'mcq') {
+                const letters = ['A', 'B', 'C', 'D', 'E'];
+                q.options.forEach((opt, i) => {
+                    const btn = document.createElement('button');
+                    let cls = "w-full text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ";
+
+                    if (saved && saved.submitted) {
+                        if (i === q.correct) {
+                            cls += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ";
+                        } else if (i === saved.value && !saved.isCorrect) {
+                            cls += "bg-rose-50 border-rose-500 text-rose-950 ";
+                        } else {
+                            cls += "bg-white border-slate-200 text-slate-500 opacity-75 ";
+                        }
+                    } else {
+                        cls += "bg-white hover:bg-teal-50/60 hover:border-teal-400 border-slate-200 text-slate-800 cursor-pointer ";
+                    }
+
+                    btn.className = cls;
+                    btn.disabled = Boolean(saved && saved.submitted);
+                    btn.innerHTML = `
+                        <span class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${
+                            saved && saved.submitted && i === q.correct
+                                ? 'bg-emerald-600 text-white'
+                                : saved && saved.submitted && i === saved.value && !saved.isCorrect
+                                ? 'bg-rose-600 text-white'
+                                : 'bg-slate-100 text-slate-700'
+                        }">${letters[i]}</span>
+                        <span class="pt-0.5">${opt}</span>
+                    `;
+                    btn.onclick = () => handleMcqSelect(q.id, i);
+                    optionsArea.appendChild(btn);
+                });
+            } else if (q.type === 'multi') {
+                const currentSel = (saved && saved.submitted) ? saved.value : (state.tempSelection[q.id] || []);
+                q.options.forEach((opt, i) => {
+                    const checked = currentSel.includes(i);
+                    const isRightOpt = q.correct.includes(i);
+                    const label = document.createElement('label');
+                    let cls = "w-full p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ";
+
+                    if (saved && saved.submitted) {
+                        if (isRightOpt) {
+                            cls += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ";
+                        } else if (checked && !isRightOpt) {
+                            cls += "bg-rose-50 border-rose-500 text-rose-950 ";
+                        } else {
+                            cls += "bg-white border-slate-200 text-slate-500 opacity-75 ";
+                        }
+                    } else {
+                        cls += checked
+                            ? "bg-teal-50/70 border-teal-500 text-slate-900 cursor-pointer "
+                            : "bg-white hover:bg-slate-50 border-slate-200 text-slate-800 cursor-pointer ";
+                    }
+
+                    label.className = cls;
+                    label.innerHTML = `
+                        <input type="checkbox" class="mt-1 w-4 h-4 accent-teal-700 rounded" ${checked ? 'checked' : ''} ${saved && saved.submitted ? 'disabled' : ''}>
+                        <span>${opt}</span>
+                    `;
+                    if (!(saved && saved.submitted)) {
+                        label.querySelector('input').onchange = (e) => {
+                            let arr = [...(state.tempSelection[q.id] || [])];
+                            if (e.target.checked) {
+                                if (!arr.includes(i)) arr.push(i);
+                            } else {
+                                arr = arr.filter(x => x !== i);
+                            }
+                            state.tempSelection[q.id] = arr;
+                            renderCurrentQuestion();
+                        };
+                    }
+                    optionsArea.appendChild(label);
+                });
+
+                if (!(saved && saved.submitted)) {
+                    submitRow.classList.remove('hidden');
+                }
+            } else if (q.type === 'tf') {
+                const currentVal = (saved && saved.submitted) ? saved.value : (state.tempSelection[q.id] || Array(q.statements.length).fill(null));
+                const tableWrap = document.createElement('div');
+                tableWrap.className = "overflow-x-auto border border-slate-200 rounded-xl";
+                let rowsHtml = '';
+
+                q.statements.forEach((stmt, idx) => {
+                    const chosen = currentVal[idx];
+                    const rightVal = q.correct[idx];
+                    let rowBg = idx % 2 === 1 ? 'bg-slate-50' : 'bg-white';
+                    if (saved && saved.submitted) {
+                        rowBg = chosen === rightVal ? 'bg-emerald-50/70' : 'bg-rose-50/70';
+                    }
+
+                    rowsHtml += `
+                        <tr class="${rowBg} border-b border-slate-200 last:border-b-0">
+                            <td class="p-3 text-sm text-slate-800">${stmt}</td>
+                            <td class="p-3 text-center w-20">
+                                <input type="radio" name="tf_${q.id}_${idx}" value="B" ${chosen === 'B' ? 'checked' : ''} ${saved && saved.submitted ? 'disabled' : ''} class="w-4 h-4 accent-teal-700 cursor-pointer">
+                            </td>
+                            <td class="p-3 text-center w-20">
+                                <input type="radio" name="tf_${q.id}_${idx}" value="S" ${chosen === 'S' ? 'checked' : ''} ${saved && saved.submitted ? 'disabled' : ''} class="w-4 h-4 accent-teal-700 cursor-pointer">
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableWrap.innerHTML = `
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-800 text-white text-xs">
+                            <tr>
+                                <th class="p-3">Pernyataan</th>
+                                <th class="p-3 text-center w-20">Benar</th>
+                                <th class="p-3 text-center w-20">Salah</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+                `;
+                optionsArea.appendChild(tableWrap);
+
+                if (!(saved && saved.submitted)) {
+                    tableWrap.querySelectorAll('input[type="radio"]').forEach(radio => {
+                        radio.onchange = (e) => {
+                            const parts = e.target.name.split('_');
+                            const rowIdx = parseInt(parts[2], 10);
+                            const arr = [...(state.tempSelection[q.id] || Array(q.statements.length).fill(null))];
+                            arr[rowIdx] = e.target.value;
+                            state.tempSelection[q.id] = arr;
+                        };
+                    });
+                    submitRow.classList.remove('hidden');
+                }
+            } else if (q.type === 'match') {
+                const currentVal = (saved && saved.submitted) ? saved.value : (state.tempSelection[q.id] || Array(q.leftItems.length).fill(''));
+                q.leftItems.forEach((item, idx) => {
+                    const chosen = currentVal[idx];
+                    const rightCode = q.correct[idx];
+                    let cardCls = "p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ";
+                    if (saved && saved.submitted) {
+                        cardCls += chosen === rightCode ? "bg-emerald-50 border-emerald-500 " : "bg-rose-50 border-rose-500 ";
+                    } else {
+                        cardCls += "bg-slate-50 border-slate-200 ";
+                    }
+
+                    const optsHtml = q.rightOptions.map(ro =>
+                        `<option value="${ro.code}" ${chosen === ro.code ? 'selected' : ''}>${ro.code}. ${ro.label}</option>`
+                    ).join('');
+
+                    const row = document.createElement('div');
+                    row.className = cardCls;
+                    row.innerHTML = `
+                        <span class="text-sm font-medium text-slate-800">${item}</span>
+                        <select data-idx="${idx}" ${saved && saved.submitted ? 'disabled' : ''} class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                            <option value="">-- Pilih Jawaban --</option>
+                            ${optsHtml}
+                        </select>
+                    `;
+                    if (!(saved && saved.submitted)) {
+                        row.querySelector('select').onchange = (e) => {
+                            const arr = [...(state.tempSelection[q.id] || Array(q.leftItems.length).fill(''))];
+                            arr[idx] = e.target.value;
+                            state.tempSelection[q.id] = arr;
+                        };
+                    }
+                    optionsArea.appendChild(row);
+                });
+
+                if (!(saved && saved.submitted)) {
+                    submitRow.classList.remove('hidden');
+                }
+            }
+
+            // Umpan Balik & Penjelasan
+            const fbArea = document.getElementById('feedbackArea');
+            if (saved && saved.submitted) {
+                fbArea.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+                const icon = document.getElementById('feedbackIcon');
+                const title = document.getElementById('feedbackTitle');
+                const keyEl = document.getElementById('feedbackKey');
+                const expEl = document.getElementById('feedbackExplanation');
+
+                if (saved.isCorrect) {
+                    fbArea.classList.add('bg-emerald-50', 'border-emerald-300');
+                    icon.className = "w-7 h-7 rounded-full flex items-center justify-center font-bold text-white text-sm bg-emerald-600";
+                    icon.textContent = "✓";
+                    title.className = "font-bold text-base text-emerald-900";
+                    title.textContent = "Jawaban Anda Benar!";
+                    keyEl.className = "text-xs font-bold uppercase tracking-wide mb-2 text-emerald-700";
+                } else {
+                    fbArea.classList.add('bg-rose-50', 'border-rose-300');
+                    icon.className = "w-7 h-7 rounded-full flex items-center justify-center font-bold text-white text-sm bg-rose-600";
+                    icon.textContent = "✕";
+                    title.className = "font-bold text-base text-rose-900";
+                    title.textContent = "Jawaban Anda Kurang Tepat";
+                    keyEl.className = "text-xs font-bold uppercase tracking-wide mb-2 text-rose-700";
+                }
+
+                keyEl.textContent = `Kunci Jawaban: ${q.keyText}`;
+                expEl.innerHTML = q.explanation;
+            } else {
+                fbArea.classList.add('hidden');
+            }
+
+            // Render ulang MathJax pada area soal & pembahasan
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([document.getElementById('quizCard')]).catch(err => console.error(err));
+            }
+        }
+
+        // ==================== HANDLER JAWABAN & NAVIGASI ====================
+        window.handleMcqSelect = function(qId, optionIndex) {
+            const q = QUESTIONS.find(item => item.id === qId);
+            if (!q) return;
+            const isCorrect = optionIndex === q.correct;
+
+            state.answers[qId] = {
+                value: optionIndex,
+                isCorrect: isCorrect,
+                submitted: true
+            };
+
+            renderAll();
+            saveStateToCloud();
+        };
+
+        window.submitComplexAnswer = function() {
+            const q = QUESTIONS[state.currentIndex];
+            const sel = state.tempSelection[q.id];
+
+            if (q.type === 'multi') {
+                if (!sel || sel.length === 0) {
+                    showInlineToast("Silakan pilih minimal satu pernyataan terlebih dahulu.");
+                    return;
+                }
+                const sortedUser = [...sel].sort((a, b) => a - b);
+                const sortedCorrect = [...q.correct].sort((a, b) => a - b);
+                const isCorrect = sortedUser.length === sortedCorrect.length &&
+                    sortedUser.every((val, idx) => val === sortedCorrect[idx]);
+
+                state.answers[q.id] = {
+                    value: sortedUser,
+                    isCorrect,
+                    submitted: true
+                };
+            } else if (q.type === 'tf') {
+                if (!sel || sel.some(v => v !== 'B' && v !== 'S')) {
+                    showInlineToast("Silakan lengkapi pilihan Benar atau Salah untuk semua pernyataan.");
+                    return;
+                }
+                const isCorrect = sel.every((val, idx) => val === q.correct[idx]);
+                state.answers[q.id] = {
+                    value: sel,
+                    isCorrect,
+                    submitted: true
+                };
+            } else if (q.type === 'match') {
+                if (!sel || sel.some(v => !v)) {
+                    showInlineToast("Silakan pasangkan seluruh item terlebih dahulu.");
+                    return;
+                }
+                const isCorrect = sel.every((val, idx) => val === q.correct[idx]);
+                state.answers[q.id] = {
+                    value: sel,
+                    isCorrect,
+                    submitted: true
+                };
+            }
+
+            renderAll();
+            saveStateToCloud();
+        };
+
+        function showInlineToast(msg) {
+            const existing = document.getElementById('inlineToast');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.id = 'inlineToast';
+            toast.className = "mt-3 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-300 px-3.5 py-2.5 rounded-xl";
+            toast.textContent = msg;
+            document.getElementById('qSubmitRow').appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        window.navigateQuestion = function(delta) {
+            const next = state.currentIndex + delta;
+            if (next >= 0 && next < QUESTIONS.length) {
+                state.currentIndex = next;
+                renderAll();
+                saveStateToCloud();
+            }
+        };
+
+        // ==================== MODAL RESET & REKAP ====================
+        window.openResetModal = function() {
+            const m = document.getElementById('resetModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        };
+
+        window.closeResetModal = function() {
+            const m = document.getElementById('resetModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        };
+
+        window.confirmResetQuiz = async function() {
+            state.currentIndex = 0;
+            state.answers = {};
+            state.tempSelection = {};
+            closeResetModal();
+            renderAll();
+            await saveStateToCloud();
+        };
+
+        window.openSummaryModal = function() {
+            const total = QUESTIONS.length;
+            let answered = 0;
+            let correct = 0;
+            let wrongList = [];
+
+            QUESTIONS.forEach(q => {
+                const a = state.answers[q.id];
+                if (a && a.submitted) {
+                    answered++;
+                    if (a.isCorrect) correct++;
+                    else wrongList.push(q.id);
+                }
+            });
+
+            const score = Math.round((correct / total) * 100);
+            const content = document.getElementById('summaryContent');
+            content.innerHTML = `
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <span class="text-xs text-slate-500 block">Terjawab</span>
+                        <span class="text-xl font-extrabold text-slate-800">${answered} / ${total}</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                        <span class="text-xs text-emerald-700 block">Benar</span>
+                        <span class="text-xl font-extrabold text-emerald-700">${correct}</span>
+                    </div>
+                    <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                        <span class="text-xs text-teal-700 block">Nilai Akhir</span>
+                        <span class="text-xl font-extrabold text-teal-700">${score}</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
+                    <p class="font-bold text-slate-800 mb-1">Nomor yang Masih Perlu Dipelajari (Salah):</p>
+                    <p>${wrongList.length > 0 ? 'Soal nomor: <strong>' + wrongList.join(', ') + '</strong>' : 'Belum ada soal yang salah. Pertahankan!'}</p>
+                </div>
+            `;
+
+            const m = document.getElementById('summaryModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        };
+
+        window.closeSummaryModal = function() {
+            const m = document.getElementById('summaryModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        };
+
+        // Mulai aplikasi
+        initPersistence();
+    </script>
+</body>
+</html>
