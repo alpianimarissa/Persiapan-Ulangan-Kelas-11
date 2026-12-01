@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Soal Variasi & Pembahasan Asesmen Sumatif - Matematika Kelas 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax untuk rendering rumus matematika -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .soal-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .soal-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        svg text {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .pembahasan-box { display: block !important; }
+            body { background-color: white; }
+            .soal-card { break-inside: avoid; border: 1px solid #cbd5e1; box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigasi -->
+    <header class="bg-gradient-to-r from-teal-900 via-emerald-950 to-slate-900 text-white sticky top-0 z-50 shadow-lg no-print">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal-300">Paket Pengayaan & Variasi • Matematika Kelas 11</span>
+                <h1 class="text-lg sm:text-xl font-bold">Latihan Asesmen Sumatif Akhir Semester (35 Soal Variasi)</h1>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="toggleAllSolutions(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition shadow">
+                    Buka Semua Pembahasan
+                </button>
+                <button onclick="toggleAllSolutions(false)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition shadow">
+                    Tutup Pembahasan
+                </button>
+                <button onclick="window.print()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition shadow">
+                    Cetak / PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+
+        <!-- Intro Banner -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-800 mb-2">Tentang Paket Soal Variasi Ini</h2>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                Paket ini memuat <strong>35 soal latihan variasi</strong> dengan konteks, bentuk penyajian (grafik, himpunan pasangan berurutan, aplikasi kontekstual, dan geometri terapan), serta tipe soal AKM yang berbeda dari dokumen sebelumnya, namun tetap menguji kompetensi inti yang sama: <strong>Relasi & Fungsi, Operasi & Komposisi Fungsi, Fungsi Invers, serta Geometri Lingkaran (Sudut Pusat/Keliling, Tali Busur, Segi Empat Tali Busur, dan Garis Singgung)</strong>.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                <span class="bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-full font-medium">Soal 1–7: Konsep, Domain, Range & Operasi Fungsi</span>
+                <span class="bg-indigo-50 text-indigo-800 border border-indigo-200 px-2.5 py-1 rounded-full font-medium">Soal 8–16: Komposisi & Invers Fungsi</span>
+                <span class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full font-medium">Soal 17–26: Sudut & Tali Busur Lingkaran</span>
+                <span class="bg-rose-50 text-rose-800 border border-rose-200 px-2.5 py-1 rounded-full font-medium">Soal 27–35: Garis Singgung & Aplikasi</span>
+            </div>
+        </div>
+
+        <!-- ==================== SOAL 1 (Variasi Diagram Panah -> Grafik Kartesius / Uji Garis Vertikal) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3 mb-4">
+                <span class="bg-teal-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">1</span>
+                <div class="w-full">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Variasi Konsep Fungsi (Grafik Kartesius)</span>
+                    </div>
+                    <p class="font-medium text-slate-800 mb-4">Perhatikan empat grafik relasi $y$ terhadap $x$ pada bidang Kartesius berikut.</p>
+                    
+                    <!-- Ilustrasi 4 Grafik Kartesius -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <!-- Grafik (i): Parabola terbuka ke atas (Fungsi) -->
+                        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col items-center">
+                            <svg viewBox="0 0 160 150" class="w-full max-w-[160px] h-auto">
+                                <!-- Sumbu X dan Y -->
+                                <line x1="15" y1="85" x2="145" y2="85" stroke="#64748b" stroke-width="1.2"/>
+                                <line x1="80" y1="15" x2="80" y2="130" stroke="#64748b" stroke-width="1.2"/>
+                                <text x="142" y="80" font-size="10" font-weight="bold" fill="#475569">x</text>
+                                <text x="85" y="22" font-size="10" font-weight="bold" fill="#475569">y</text>
+                                <!-- Kurva Parabola y = a(x-h)^2 + k -->
+                                <path d="M 35 28 Q 80 135 125 28" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+                                <text x="80" y="144" font-size="11" font-weight="600" text-anchor="middle">Grafik (i)</text>
+                            </svg>
+                        </div>
+
+                        <!-- Grafik (ii): Parabola terbuka ke kanan (Bukan Fungsi) -->
+                        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col items-center">
+                            <svg viewBox="0 0 160 150" class="w-full max-w-[160px] h-auto">
+                                <line x1="15" y1="75" x2="145" y2="75" stroke="#64748b" stroke-width="1.2"/>
+                                <line x1="45" y1="15" x2="45" y2="130" stroke="#64748b" stroke-width="1.2"/>
+                                <text x="142" y="70" font-size="10" font-weight="bold" fill="#475569">x</text>
+                                <text x="50" y="22" font-size="10" font-weight="bold" fill="#475569">y</text>
+                                <!-- Parabola horizontal -->
+                                <path d="M 130 25 Q -5 75 130 125" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+                                <text x="80" y="144" font-size="11" font-weight="600" text-anchor="middle">Grafik (ii)</text>
+                            </svg>
+                        </div>
+
+                        <!-- Grafik (iii): Lingkaran penuh (Bukan Fungsi) -->
+                        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col items-center">
+                            <svg viewBox="0 0 160 150" class="w-full max-w-[160px] h-auto">
+                                <line x1="15" y1="75" x2="145" y2="75" stroke="#64748b" stroke-width="1.2"/>
+                                <line x1="80" y1="15" x2="80" y2="130" stroke="#64748b" stroke-width="1.2"/>
+                                <text x="142" y="70" font-size="10" font-weight="bold" fill="#475569">x</text>
+                                <text x="85" y="22" font-size="10" font-weight="bold" fill="#475569">y</text>
+                                <!-- Lingkaran -->
+                                <circle cx="80" cy="75" r="38" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+                                <text x="80" y="144" font-size="11" font-weight="600" text-anchor="middle">Grafik (iii)</text>
+                            </svg>
+                        </div>
+
+                        <!-- Grafik (iv): Kurva Kubik / S-curve (Fungsi) -->
+                        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col items-center">
+                            <svg viewBox="0 0 160 150" class="w-full max-w-[160px] h-auto">
+                                <line x1="15" y1="75" x2="145" y2="75" stroke="#64748b" stroke-width="1.2"/>
+                                <line x1="80" y1="15" x2="80" y2="130" stroke="#64748b" stroke-width="1.2"/>
+                                <text x="142" y="70" font-size="10" font-weight="bold" fill="#475569">x</text>
+                                <text x="85" y="22" font-size="10" font-weight="bold" fill="#475569">y</text>
+                                <!-- Kurva Kubik -->
+                                <path d="M 35 122 C 65 120, 65 30, 80 75 C 95 120, 95 30, 125 28" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+                                <text x="80" y="144" font-size="11" font-weight="600" text-anchor="middle">Grafik (iv)</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <p class="font-medium text-slate-800 mb-3">Berdasarkan uji garis vertikal (<em>vertical line test</em>), tentukan <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan berikut!</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse border border-slate-300">
+                            <thead class="bg-slate-800 text-white">
+                                <tr>
+                                    <th class="border border-slate-300 p-2.5 text-left">Pernyataan</th>
+                                    <th class="border border-slate-300 p-2.5 text-center w-24">Benar</th>
+                                    <th class="border border-slate-300 p-2.5 text-center w-24">Salah</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 p-2.5">Grafik (i) dan Grafik (iv) merupakan grafik fungsi $y = f(x)$.</td>
+                                    <td class="border border-slate-300 p-2.5 text-center font-bold text-emerald-600">✓</td>
+                                    <td class="border border-slate-300 p-2.5 text-center"></td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="border border-slate-300 p-2.5">Grafik (ii) merupakan fungsi karena setiap nilai $y$ memiliki tepat satu pasangan $x$.</td>
+                                    <td class="border border-slate-300 p-2.5 text-center"></td>
+                                    <td class="border border-slate-300 p-2.5 text-center font-bold text-emerald-600">✓</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-2.5">Grafik (iii) bukan merupakan fungsi karena terdapat garis vertikal yang memotong kurva di dua titik.</td>
+                                    <td class="border border-slate-300 p-2.5 text-center font-bold text-emerald-600">✓</td>
+                                    <td class="border border-slate-300 p-2.5 text-center"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: Benar – Salah – Benar</p>
+                <p class="mb-2"><strong>Konsep Uji Garis Vertikal:</strong> Sebuah grafik pada bidang Kartesius menyatakan fungsi $y = f(x)$ jika dan hanya jika <em>tidak ada garis vertikal ($x = c$)</em> yang memotong grafik tersebut di lebih dari satu titik (karena setiap $x$ hanya boleh punya tepat satu pasangan $y$).</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>Grafik (i) & (iv):</strong> Garis vertikal mana pun hanya memotong kurva maksimal di 1 titik $\rightarrow$ <strong>Fungsi</strong> (Pernyataan 1 <strong>Benar</strong>).</li>
+                    <li><strong>Grafik (ii):</strong> Syarat fungsi $y = f(x)$ adalah setiap $x$ (domain) punya satu pasangan $y$, bukan sebaliknya. Jika ditarik garis vertikal $x = 2$, kurva terpotong di 2 titik $\rightarrow$ <strong>Bukan fungsi</strong> (Pernyataan 2 <strong>Salah</strong>).</li>
+                    <li><strong>Grafik (iii):</strong> Garis vertikal $x = 0$ memotong lingkaran di titik puncak atas dan bawah (2 titik) $\rightarrow$ <strong>Bukan fungsi</strong> (Pernyataan 3 <strong>Benar</strong>).</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 2 (Variasi Domain Alami: Gabungan Akar & Pecahan) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-teal-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">2</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded mb-2 inline-block">Variasi Daerah Asal (Fungsi Irasional-Rasional)</span>
+                    <p class="font-medium text-slate-800 mb-3">Diketahui fungsi $f(x) = \frac{3x - 1}{\sqrt{10 - 2x}}$. Daerah asal alami ($D_f$) agar fungsi $f(x)$ terdefinisi pada bilangan real adalah . . . .</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                        <div>A. $\{x \mid x \le 5, x \in \mathbb{R}\}$</div>
+                        <div class="font-bold text-emerald-700">B. $\{x \mid x &lt; 5, x \in \mathbb{R}\}$</div>
+                        <div>C. $\{x \mid x \ge 5, x \in \mathbb{R}\}$</div>
+                        <div>D. $\{x \mid x &gt; 5, x \in \mathbb{R}\}$</div>
+                        <div>E. $\{x \mid x \ne 5, x \in \mathbb{R}\}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B</p>
+                <p>Perhatikan posisi bentuk akar $\sqrt{10 - 2x}$ berada sebagai <strong>penyebut pecahan</strong>:</p>
+                <ul class="list-disc pl-5 my-1 space-y-1">
+                    <li>Syarat dalam akar: $10 - 2x \ge 0$.</li>
+                    <li>Syarat penyebut pecahan: $\sqrt{10 - 2x} \ne 0 \implies 10 - 2x \ne 0$.</li>
+                </ul>
+                <p>Gabungan kedua syarat tersebut menjadi pertidaksamaan tegas ($&gt;$):</p>
+                <p>$$10 - 2x &gt; 0 \implies -2x &gt; -10 \implies x &lt; 5$$</p>
+                <p><em>(Ingat: tanda pertidaksamaan berbalik arah saat dibagi bilangan negatif $-2$)</em>. Jadi, $D_f = \{x \mid x &lt; 5, x \in \mathbb{R}\}$.</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 3 (Variasi Daerah Hasil / Range Fungsi Kuadrat Terbatas) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-teal-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">3</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded mb-2 inline-block">Variasi Daerah Hasil (Range Fungsi Kuadrat)</span>
+                    <p class="font-medium text-slate-800 mb-3">Diketahui fungsi kuadrat $g(x) = x^2 - 4x + 1$ dengan daerah asal dibatasi pada $D_g = \{x \mid -1 \le x \le 4, x \in \mathbb{R}\}$. Daerah hasil ($R_g$) dari fungsi tersebut adalah . . . .</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                        <div>A. $\{y \mid 1 \le y \le 6, y \in \mathbb{R}\}$</div>
+                        <div>B. $\{y \mid -3 \le y \le 1, y \in \mathbb{R}\}$</div>
+                        <div class="font-bold text-emerald-700">C. $\{y \mid -3 \le y \le 6, y \in \mathbb{R}\}$</div>
+                        <div>D. $\{y \mid -4 \le y \le 6, y \in \mathbb{R}\}$</div>
+                        <div>E. $\{y \mid y \ge -3, y \in \mathbb{R}\}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C</p>
+                <p><strong>Hati-hati!</strong> Untuk fungsi kuadrat dengan domain tertutup $[a, b]$, jangan hanya mensubstitusikan ujung-ujung intervalnya, tetapi periksa apakah sumbu simetri berada di dalam domain:</p>
+                <ol class="list-decimal pl-5 space-y-1 my-2">
+                    <li><strong>Sumbu simetri:</strong> $x_p = -\frac{b}{2a} = -\frac{-4}{2(1)} = 2$. Karena $2 \in [-1, 4]$, nilai minimum terjadi di titik puncak:
+                        <br>$g(2) = (2)^2 - 4(2) + 1 = 4 - 8 + 1 = \mathbf{-3}$ (Nilai minimum).</li>
+                    <li><strong>Nilai pada ujung-ujung interval:</strong>
+                        <br>• Untuk $x = -1$: $g(-1) = (-1)^2 - 4(-1) + 1 = 1 + 4 + 1 = \mathbf{6}$ (Nilai maksimum).
+                        <br>• Untuk $x = 4$: $g(4) = (4)^2 - 4(4) + 1 = 16 - 16 + 1 = 1$.</li>
+                </ol>
+                <p>Dengan demikian, nilai terendah adalah $-3$ dan nilai tertinggi adalah $6$, sehingga $R_g = \{y \mid -3 \le y \le 6, y \in \mathbb{R}\}$.</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 4 (Variasi Operasi Aljabar Fungsi: Pembagian & Nilai) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-teal-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">4</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded mb-2 inline-block">Variasi Operasi Aljabar Fungsi</span>
+                    <p class="font-medium text-slate-800 mb-1">Diketahui $f(x) = x^2 - 9$ dan $g(x) = x - 3$. Jika $h(x) = \left(\frac{f}{g}\right)(x)$, manakah pernyataan berikut yang benar?</p>
+                    <p class="text-xs text-slate-500 mb-3">Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.</p>
+                    <div class="space-y-1.5 text-sm text-slate-700">
+                        <div class="font-bold text-emerald-700">☑ Bentuk sederhana $h(x) = x + 3$ untuk $x \ne 3$.</div>
+                        <div>☐ Bilangan $3$ termasuk dalam daerah asal alami fungsi $h(x)$.</div>
+                        <div class="font-bold text-emerald-700">☑ Nilai dari $h(-2)$ adalah $1$.</div>
+                        <div>☐ Nilai dari $h(3)$ adalah $6$.</div>
+                        <div class="font-bold text-emerald-700">☑ Daerah asal fungsi $h(x)$ adalah $\{x \mid x \ne 3, x \in \mathbb{R}\}$.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: Pernyataan ke-1, ke-3, dan ke-5</p>
+                <p>Operasi pembagian fungsi didefinisikan sebagai $h(x) = \frac{f(x)}{g(x)} = \frac{x^2 - 9}{x - 3}$ dengan syarat penyebut $g(x) \ne 0 \implies x - 3 \ne 0 \implies x \ne 3$.</p>
+                <ul class="list-disc pl-5 space-y-1 mt-1">
+                    <li>Untuk $x \ne 3$, pembilang dapat difaktorkan: $h(x) = \frac{(x - 3)(x + 3)}{x - 3} = x + 3$ (<strong>Pernyataan 1 & 5 Benar</strong>).</li>
+                    <li>Karena $x = 3$ menyebabkan pembagian dengan nol ($\frac{0}{0}$), maka $3 \notin D_h$ dan $h(3)$ tidak terdefinisi (Pernyataan 2 & 4 Salah).</li>
+                    <li>Untuk $x = -2$: $h(-2) = -2 + 3 = 1$ (<strong>Pernyataan 3 Benar</strong>).</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 5 (Variasi Aplikasi Operasi Fungsi dalam Ekonomi/Produksi) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-teal-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">5</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded mb-2 inline-block">Variasi Aplikasi Pengurangan Fungsi</span>
+                    <p class="font-medium text-slate-800 mb-3">Sebuah konveksi memproduksi $x$ potong jaket per minggu. Biaya produksi total dinyatakan dengan fungsi $B(x) = 50.000x + 1.200.000$ (dalam rupiah), sedangkan pendapatan dari penjualan seluruh jaket dinyatakan dengan fungsi $P(x) = 130.000x - 500x^2$ (dalam rupiah). Jika keuntungan bersih adalah $U(x) = (P - B)(x)$, berapakah keuntungan bersih yang diperoleh konveksi saat memproduksi dan menjual $40$ potong jaket?</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm text-slate-700">
+                        <div>A. $\text{Rp}1.000.000,00$</div>
+                        <div class="font-bold text-emerald-700">B. $\text{Rp}1.200.000,00$</div>
+                        <div>C. $\text{Rp}1.600.000,00$</div>
+                        <div>D. $\text{Rp}2.000.000,00$</div>
+                        <div>E. $\text{Rp}2.400.000,00$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B ($\text{Rp}1.200.000,00$)</p>
+                <p><strong>Langkah 1:</strong> Tentukan rumus fungsi keuntungan $U(x) = P(x) - B(x)$:</p>
+                <p>$$U(x) = (130.000x - 500x^2) - (50.000x + 1.200.000)$$</p>
+                <p>$$U(x) = -500x^2 + 80.000x - 1.200.000$$</p>
+                <p><strong>Langkah 2:</strong> Substitusikan $x = 40$:</p>
+                <p>$$U(40) = -500(40)^2 + 80.000(40) - 1.200.000$$</p>
+                <p>$$U(40) = -500(1.600) + 3.200.000 - 1.200.000 = -800.000 + 2.000.000 = 1.200.000$$</p>
+                <p>Jadi, keuntungan bersihnya adalah <strong>$\text{Rp}1.200.000,00$</strong>.</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 6 (Variasi Komposisi Fungsi dalam Bentuk Pasangan Berurutan / Tabel) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-indigo-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">6</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Komposisi Fungsi Diskrit (Himpunan Pasangan Berurutan)</span>
+                    <p class="font-medium text-slate-800 mb-3">Diketahui fungsi $f$ dan $g$ didefinisikan sebagai himpunan pasangan berurutan berikut:</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4 text-sm font-mono text-slate-800">
+                        <p>$f = \{(-2, 3), (-1, 0), (0, 2), (1, 4), (2, -1)\}$</p>
+                        <p class="mt-1">$g = \{(-1, 5), (0, -2), (2, 1), (3, 0), (4, 2)\}$</p>
+                    </div>
+                    <p class="font-medium text-slate-800 mb-3">Pasangkan setiap bentuk komposisi atau invers berikut dengan nilainya yang tepat!</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse border border-slate-300">
+                            <thead class="bg-slate-800 text-white">
+                                <tr>
+                                    <th class="border border-slate-300 p-2.5 text-left">Bentuk Fungsi</th>
+                                    <th class="border border-slate-300 p-2.5 text-center">Pasangan</th>
+                                    <th class="border border-slate-300 p-2.5 text-left">Pilihan Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 p-2.5">Nilai $(g \circ f)(-2)$</td>
+                                    <td class="border border-slate-300 p-2.5 text-center font-bold text-emerald-700">(B. $0$)</td>
+                                    <td class="border border-slate-300 p-2.5">A. $-1$</td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="border border-slate-300 p-2.5">Nilai $(f \circ g)(2)$</td>
+                                    <td class="border border-slate-300 p-2.5 text-center font-bold text-emerald-700">(D. $4$)</td>
+                                    <td class="border border-slate-300 p-2.5">B. $0$</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-2.5">Nilai $(g \circ f)(2)$</td>
+                                    <td class="border border-slate-300 p-2.5 text-center font-bold text-emerald-700">(E. $5$)</td>
+                                    <td class="border border-slate-300 p-2.5">C. $2$</td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="border border-slate-300 p-2.5">Nilai $(f \circ g)^{-1}(2)$</td>
+                                    <td class="border border-slate-300 p-2.5 text-center font-bold text-emerald-700">(F. $3$)</td>
+                                    <td class="border border-slate-300 p-2.5">D. $4$ &nbsp;|&nbsp; E. $5$ &nbsp;|&nbsp; F. $3$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B, D, E, F</p>
+                <p>Notasi $(a, b) \in h$ berarti $h(a) = b$ dan $h^{-1}(b) = a$:</p>
+                <ul class="list-disc pl-5 space-y-1 mt-1">
+                    <li>$(g \circ f)(-2) = g(f(-2)) = g(3) = \mathbf{0}$ <strong>(B)</strong>.</li>
+                    <li>$(f \circ g)(2) = f(g(2)) = f(1) = \mathbf{4}$ <strong>(D)</strong>.</li>
+                    <li>$(g \circ f)(2) = g(f(2)) = g(-1) = \mathbf{5}$ <strong>(E)</strong>.</li>
+                    <li>Untuk mencari $(f \circ g)^{-1}(2)$, kita cari nilai $x$ yang memenuhi $(f \circ g)(x) = 2 \iff f(g(x)) = 2$.
+                        <br>Dari $g(3) = 0$ dan $f(0) = 2$, diperoleh $(f \circ g)(3) = f(g(3)) = f(0) = 2$, sehingga $(f \circ g)^{-1}(2) = \mathbf{3}$ <strong>(F)</strong>.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 7 (Komposisi Fungsi Aljabar) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-indigo-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">7</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Komposisi Fungsi Bentuk Akar & Linear</span>
+                    <p class="font-medium text-slate-800 mb-3">Diketahui $f(x) = 2x^2 - 3$, $g(x) = \sqrt{x + 5}$, dan $h(x) = 4x - 1$. Rumus fungsi $((f \circ g) \circ h)(x)$ untuk $x \ge 0$ adalah . . . .</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                        <div>A. $8x + 7$</div>
+                        <div class="font-bold text-emerald-700">B. $8x + 5$</div>
+                        <div>C. $8x + 1$</div>
+                        <div>D. $8x - 3$</div>
+                        <div>E. $2(4x + 4)^2 - 3$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B ($8x + 5$)</p>
+                <p><strong>Langkah 1:</strong> Tentukan $(f \circ g)(x)$ terlebih dahulu:</p>
+                <p>$$(f \circ g)(x) = f(g(x)) = 2\left(\sqrt{x + 5}\right)^2 - 3 = 2(x + 5) - 3 = 2x + 7$$</p>
+                <p><strong>Langkah 2:</strong> Substitusikan $h(x) = 4x - 1$ ke dalam $(f \circ g)(x)$:</p>
+                <p>$$((f \circ g) \circ h)(x) = (f \circ g)(4x - 1) = 2(4x - 1) + 7 = 8x - 2 + 7 = \mathbf{8x + 5}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 8 (Variasi Aplikasi Komposisi Fungsi: Mesin Pabrik) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-indigo-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">8</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Aplikasi Komposisi Dua Tahap (Industri Kertas)</span>
+                    <p class="font-medium text-slate-800 mb-3">Sebuah pabrik kertas memproduksi kertas melalui dua tahap menggunakan dua mesin. Mesin I mengolah bahan kayu gelondongan $x$ (dalam ton) menjadi bahan setengah jadi $m$ (dalam ton) mengikuti fungsi $m = f(x) = 0,8x - 1$. Mesin II mengolah bahan setengah jadi $m$ menjadi kertas siap pakai $k$ (dalam ton) mengikuti fungsi $k = g(m) = 0,5m^2 + 2m$. Jika tersedia $10\text{ ton}$ kayu gelondongan, berapa ton kertas siap pakai yang dihasilkan?</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm text-slate-700">
+                        <div>A. $28,5\text{ ton}$</div>
+                        <div>B. $32,0\text{ ton}$</div>
+                        <div class="font-bold text-emerald-700">C. $38,5\text{ ton}$</div>
+                        <div>D. $42,0\text{ ton}$</div>
+                        <div>E. $45,5\text{ ton}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C ($38,5\text{ ton}$)</p>
+                <p>Proses berurutan dari Mesin I ke Mesin II dimodelkan oleh fungsi komposisi $(g \circ f)(x) = g(f(x))$:</p>
+                <ul class="list-disc pl-5 space-y-1 my-1">
+                    <li><strong>Tahap 1 (Mesin I):</strong> Untuk $x = 10\text{ ton}$ kayu:
+                        <br>$m = f(10) = 0,8(10) - 1 = 8 - 1 = 7\text{ ton}$ bahan setengah jadi.</li>
+                    <li><strong>Tahap 2 (Mesin II):</strong> Substitusikan $m = 7$ ke fungsi $g(m)$:
+                        <br>$k = g(7) = 0,5(7)^2 + 2(7) = 0,5(49) + 14 = 24,5 + 14 = \mathbf{38,5\text{ ton}}$.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 9 (Variasi Invers Fungsi Kuadrat Terbatas) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-indigo-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">9</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Invers Fungsi Kuadrat (Domain Terbatas)</span>
+                    <p class="font-medium text-slate-800 mb-3">Diketahui fungsi $f(x) = x^2 - 6x + 11$ untuk $x \ge 3$. Rumus fungsi invers $f^{-1}(x)$ beserta daerah asalnya adalah . . . .</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                        <div>A. $f^{-1}(x) = 3 - \sqrt{x - 2}$, dengan $x \ge 2$</div>
+                        <div class="font-bold text-emerald-700">B. $f^{-1}(x) = 3 + \sqrt{x - 2}$, dengan $x \ge 2$</div>
+                        <div>C. $f^{-1}(x) = -3 + \sqrt{x - 2}$, dengan $x \ge 2$</div>
+                        <div>D. $f^{-1}(x) = 3 + \sqrt{x + 2}$, dengan $x \ge -2$</div>
+                        <div>E. $f^{-1}(x) = 3 - \sqrt{x + 2}$, dengan $x \ge -2$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B</p>
+                <p><strong>Langkah 1 (Bentuk kuadrat sempurna):</strong></p>
+                <p>$$y = x^2 - 6x + 11 \implies y = (x^2 - 6x + 9) + 2 \implies y = (x - 3)^2 + 2$$</p>
+                <p><strong>Langkah 2 (Nyatakan $x$ dalam $y$):</strong></p>
+                <p>$$(x - 3)^2 = y - 2 \implies x - 3 = \pm\sqrt{y - 2} \implies x = 3 \pm \sqrt{y - 2}$$</p>
+                <p>Karena daerah asal $f$ adalah $x \ge 3$, maka kita memilih tanda positif ($+$) agar $x \ge 3$:</p>
+                <p>$$f^{-1}(x) = 3 + \sqrt{x - 2}$$</p>
+                <p>Daerah asal $f^{-1}$ adalah daerah hasil $f$, yaitu $x \ge 2$.</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 10 (Variasi Sifat Invers Komposisi Fungsi) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-indigo-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">10</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Sifat Invers Komposisi Fungsi</span>
+                    <p class="font-medium text-slate-800 mb-3">Diketahui $f(x) = \frac{3x + 1}{x - 2}$ (untuk $x \ne 2$) dan $g^{-1}(x) = 4x - 5$. Nilai dari $(f \circ g)^{-1}(4)$ adalah . . . .</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $-1$</div>
+                        <div>B. $3$</div>
+                        <div>C. $19$</div>
+                        <div class="font-bold text-emerald-700">D. $31$</div>
+                        <div>E. $35$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: D ($31$)</p>
+                <p>Gunakan sifat invers fungsi komposisi: $(f \circ g)^{-1}(x) = (g^{-1} \circ f^{-1})(x) = g^{-1}(f^{-1}(x))$.</p>
+                <p><strong>Langkah 1:</strong> Tentukan nilai $f^{-1}(4)$. Misalkan $f^{-1}(4) = k \implies f(k) = 4$:</p>
+                <p>$$\frac{3k + 1}{k - 2} = 4 \implies 3k + 1 = 4(k - 2)$$</p>
+                <p>$$3k + 1 = 4k - 8 \implies k = 9$$</p>
+                <p>Jadi, diperoleh $f^{-1}(4) = 9$.</p>
+                <p><strong>Langkah 2:</strong> Substitusikan hasil $f^{-1}(4) = 9$ ke dalam $g^{-1}(x) = 4x - 5$:</p>
+                <p>$$(f \circ g)^{-1}(4) = g^{-1}(f^{-1}(4)) = g^{-1}(9) = 4(9) - 5 = 36 - 5 = \mathbf{31}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 11 (Variasi Unsur Lingkaran & Tali Busur: Jarak Dua Tali Busur Sejajar) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">11</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Apotema & Tali Busur Sejajar</span>
+                    <p class="font-medium text-slate-800 mb-3">Perhatikan gambar dua tali busur sejajar $AB$ dan $CD$ pada lingkaran berpusat di $O$ berikut.</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 my-3">
+                        <!-- SVG Soal 11: Lingkaran O, r = 13 (skala 65px), tali busur AB = 24 (atas) dan CD = 10 (bawah) berseberangan terhadap pusat O -->
+                        <svg viewBox="0 0 220 200" class="w-full max-w-[210px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2 shrink-0">
+                            <circle cx="110" cy="100" r="65" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- AB di atas (jarak 25px dari O -> y = 75, setengah panjang = 60px -> x = 50..170) -->
+                            <line x1="50" y1="75" x2="170" y2="75" stroke="#1e293b" stroke-width="1.6"/>
+                            <!-- CD di bawah (jarak 60px dari O -> y = 160, setengah panjang = 25px -> x = 85..135) -->
+                            <line x1="85" y1="160" x2="135" y2="160" stroke="#1e293b" stroke-width="1.6"/>
+                            <!-- Apotema vertikal E(110,75) ke F(110,160) melalui O(110,100) -->
+                            <line x1="110" y1="75" x2="110" y2="160" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3,2"/>
+                            <!-- Jari-jari OB dan OD -->
+                            <line x1="110" y1="100" x2="170" y2="75" stroke="#64748b" stroke-width="1.2"/>
+                            <line x1="110" y1="100" x2="135" y2="160" stroke="#64748b" stroke-width="1.2"/>
+                            <circle cx="110" cy="100" r="3" fill="#0f172a"/>
+                            <text x="38" y="75" font-size="11" font-weight="bold">A</text>
+                            <text x="174" y="75" font-size="11" font-weight="bold">B</text>
+                            <text x="73" y="164" font-size="11" font-weight="bold">C</text>
+                            <text x="139" y="164" font-size="11" font-weight="bold">D</text>
+                            <text x="98" y="104" font-size="11" font-weight="bold">O</text>
+                            <text x="114" y="71" font-size="10" font-weight="bold">E</text>
+                            <text x="114" y="156" font-size="10" font-weight="bold">F</text>
+                        </svg>
+                        <div>
+                            <p class="font-medium text-slate-800 mb-3">Diketahui jari-jari lingkaran $13\text{ cm}$, panjang tali busur $AB = 24\text{ cm}$, dan panjang tali busur $CD = 10\text{ cm}$. Jika kedua tali busur terletak pada sisi yang berlawanan terhadap titik pusat $O$, jarak antara kedua tali busur tersebut ($EF$) adalah . . . .</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm text-slate-700">
+                                <div>A. $7\text{ cm}$</div>
+                                <div>B. $12\text{ cm}$</div>
+                                <div>C. $15\text{ cm}$</div>
+                                <div class="font-bold text-emerald-700">D. $17\text{ cm}$</div>
+                                <div>E. $19\text{ cm}$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: D ($17\text{ cm}$)</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>Apotema $OE$:</strong> $EB = \frac{24}{2} = 12\text{ cm}$, jari-jari $OB = 13\text{ cm}$. Dengan Pythagoras:
+                        <br>$OE = \sqrt{13^2 - 12^2} = \sqrt{169 - 144} = \sqrt{25} = 5\text{ cm}$.</li>
+                    <li><strong>Apotema $OF$:</strong> $FD = \frac{10}{2} = 5\text{ cm}$, jari-jari $OD = 13\text{ cm}$. Dengan Pythagoras:
+                        <br>$OF = \sqrt{13^2 - 5^2} = \sqrt{169 - 25} = \sqrt{144} = 12\text{ cm}$.</li>
+                    <li><strong>Jarak kedua tali busur ($EF$):</strong> Karena $AB$ dan $CD$ berada pada sisi yang berseberangan terhadap pusat $O$, maka $EF = OE + OF = 5 + 12 = \mathbf{17\text{ cm}}$.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 12 (Variasi Sudut Pusat, Sudut Keliling & Segitiga Sama Kaki) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">12</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Sudut Pusat & Keliling dalam Lingkaran</span>
+                    <p class="font-medium text-slate-800 mb-3">Perhatikan gambar lingkaran dengan titik pusat $O$ berikut.</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 my-3">
+                        <!-- SVG Soal 12: Lingkaran O, titik A, B, C pada keliling; sudut OAB = 25 deg, sudut OCB = 35 deg -->
+                        <svg viewBox="0 0 210 190" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2 shrink-0">
+                            <circle cx="105" cy="95" r="70" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- B di atas (105, 25), O(105, 95), A di kiri bawah (44, 130), C di kanan bawah (166, 130) -->
+                            <line x1="105" y1="95" x2="44" y2="130" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="105" y1="95" x2="166" y2="130" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="44" y1="130" x2="105" y2="25" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="166" y1="130" x2="105" y2="25" stroke="#1e293b" stroke-width="1.5"/>
+                            <circle cx="105" cy="95" r="3" fill="#0f172a"/>
+                            <text x="105" y="19" font-size="11" font-weight="bold" text-anchor="middle">B</text>
+                            <text x="32" y="136" font-size="11" font-weight="bold">A</text>
+                            <text x="170" y="136" font-size="11" font-weight="bold">C</text>
+                            <text x="105" y="111" font-size="11" font-weight="bold" text-anchor="middle">O</text>
+                            <text x="61" y="116" font-size="9.5" font-weight="bold">25°</text>
+                            <text x="133" y="116" font-size="9.5" font-weight="bold">35°</text>
+                        </svg>
+                        <div>
+                            <p class="font-medium text-slate-800 mb-3">Diketahui besar $\angle OAB = 25^\circ$ dan $\angle OCB = 35^\circ$. Besar sudut pusat $\angle AOC$ (yang menghadap busur kecil $AC$) adalah . . . .</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm text-slate-700">
+                                <div>A. $60^\circ$</div>
+                                <div>B. $90^\circ$</div>
+                                <div class="font-bold text-emerald-700">C. $120^\circ$</div>
+                                <div>D. $130^\circ$</div>
+                                <div>E. $150^\circ$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C ($120^\circ$)</p>
+                <p>Tarik garis bantu jari-jari $OB$. Karena $OA = OB = OC = r$, terbentuk dua segitiga sama kaki:</p>
+                <ul class="list-disc pl-5 space-y-1 my-1">
+                    <li>Pada $\triangle OAB$: $OA = OB \implies \angle OBA = \angle OAB = 25^\circ$.</li>
+                    <li>Pada $\triangle OBC$: $OB = OC \implies \angle OBC = \angle OCB = 35^\circ$.</li>
+                </ul>
+                <p>Maka besar sudut keliling $\angle ABC = \angle OBA + \angle OBC = 25^\circ + 35^\circ = 60^\circ$.</p>
+                <p>Sudut pusat $\angle AOC = 2 \times \angle ABC = 2 \times 60^\circ = \mathbf{120^\circ}$.</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 13 (Variasi Segi Empat Tali Busur & Sudut Luar) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">13</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Segi Empat Tali Busur & Perpanjangan Sisi</span>
+                    <p class="font-medium text-slate-800 mb-3">Perhatikan segi empat tali busur $PQRS$ pada lingkaran berikut, dengan sisi $PQ$ diperpanjang hingga titik $T$.</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 my-3">
+                        <!-- SVG Soal 13 -->
+                        <svg viewBox="0 0 250 185" class="w-full max-w-[240px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2 shrink-0">
+                            <circle cx="95" cy="92" r="65" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- P(45, 134), Q(145, 134), R(152, 62), S(62, 36), T(225, 134) -->
+                            <polygon points="45,134 145,134 152,62 62,36" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="145" y1="134" x2="225" y2="134" stroke="#1e293b" stroke-width="1.5"/>
+                            <text x="33" y="139" font-size="11" font-weight="bold">P</text>
+                            <text x="142" y="148" font-size="11" font-weight="bold">Q</text>
+                            <text x="229" y="138" font-size="11" font-weight="bold">T</text>
+                            <text x="157" y="61" font-size="11" font-weight="bold">R</text>
+                            <text x="51" y="32" font-size="11" font-weight="bold">S</text>
+                            <text x="64" y="55" font-size="9.5" font-weight="bold">(3x+12)°</text>
+                            <text x="154" y="126" font-size="9.5" font-weight="bold">(5x-18)°</text>
+                        </svg>
+                        <div>
+                            <p class="font-medium text-slate-800 mb-3">Jika diketahui besar $\angle PSR = (3x + 12)^\circ$ dan sudut luar $\angle RQT = (5x - 18)^\circ$, tentukan besar $\angle PQR$!</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm text-slate-700">
+                                <div>A. $57^\circ$</div>
+                                <div>B. $63^\circ$</div>
+                                <div>C. $117^\circ$</div>
+                                <div class="font-bold text-emerald-700">D. $123^\circ$</div>
+                                <div>E. $135^\circ$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: D ($123^\circ$)</p>
+                <p><strong>Teorema Sudut Luar Segi Empat Tali Busur:</strong> Pada segi empat tali busur, besar sudut luar sama dengan besar sudut dalam di hadapan sudut pelurusnya:</p>
+                <p>$$\angle RQT = \angle PSR$$</p>
+                <p>$$5x - 18 = 3x + 12 \implies 2x = 30 \implies x = 15$$</p>
+                <p>Substitusikan $x = 15$ untuk memperoleh $\angle RQT$:</p>
+                <p>$$\angle RQT = 5(15) - 18 = 75^\circ - 18^\circ = 57^\circ$$</p>
+                <p>Karena $\angle PQR$ berpelurus dengan $\angle RQT$, maka $\angle PQR = 180^\circ - 57^\circ = \mathbf{123^\circ}$.</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 14 (Variasi Sudut Antara Garis Singgung & Tali Busur / Teorema Sudut Tembereng) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">14</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Sudut Garis Singgung & Tali Busur (Alternate Segment Theorem)</span>
+                    <p class="font-medium text-slate-800 mb-3">Perhatikan gambar lingkaran dengan garis singgung $PQ$ yang menyinggung lingkaran di titik $A$ berikut.</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 my-3">
+                        <!-- SVG Soal 14 -->
+                        <svg viewBox="0 0 230 190" class="w-full max-w-[220px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2 shrink-0">
+                            <circle cx="115" cy="85" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- Titik singgung A di bawah (115, 147) -->
+                            <line x1="25" y1="147" x2="205" y2="147" stroke="#1e293b" stroke-width="1.6"/>
+                            <!-- Titik B(172, 62), C(68, 42) -->
+                            <polygon points="115,147 172,62 68,42" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                            <text x="15" y="151" font-size="11" font-weight="bold">P</text>
+                            <text x="115" y="162" font-size="11" font-weight="bold" text-anchor="middle">A</text>
+                            <text x="209" y="151" font-size="11" font-weight="bold">Q</text>
+                            <text x="177" y="61" font-size="11" font-weight="bold">B</text>
+                            <text x="57" y="38" font-size="11" font-weight="bold">C</text>
+                            <text x="136" y="141" font-size="9.5" font-weight="bold">64°</text>
+                            <text x="82" y="141" font-size="9.5" font-weight="bold">48°</text>
+                        </svg>
+                        <div>
+                            <p class="font-medium text-slate-800 mb-3">Diketahui besar $\angle BAQ = 64^\circ$ dan $\angle CAP = 48^\circ$. Berdasarkan informasi tersebut, tentukan <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan berikut!</p>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm border-collapse border border-slate-300">
+                                    <thead class="bg-slate-800 text-white">
+                                        <tr>
+                                            <th class="border border-slate-300 p-2 text-left">Pernyataan</th>
+                                            <th class="border border-slate-300 p-2 text-center w-20">Benar</th>
+                                            <th class="border border-slate-300 p-2 text-center w-20">Salah</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="border border-slate-300 p-2">Besar sudut $ACB = 64^\circ$.</td>
+                                            <td class="border border-slate-300 p-2 text-center font-bold text-emerald-600">✓</td>
+                                            <td class="border border-slate-300 p-2 text-center"></td>
+                                        </tr>
+                                        <tr class="bg-slate-50">
+                                            <td class="border border-slate-300 p-2">Besar sudut $ABC = 48^\circ$.</td>
+                                            <td class="border border-slate-300 p-2 text-center font-bold text-emerald-600">✓</td>
+                                            <td class="border border-slate-300 p-2 text-center"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-slate-300 p-2">Besar sudut $BAC = 78^\circ$.</td>
+                                            <td class="border border-slate-300 p-2 text-center"></td>
+                                            <td class="border border-slate-300 p-2 text-center font-bold text-emerald-600">✓</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: Benar – Benar – Salah</p>
+                <p><strong>Teorema Sudut antara Garis Singgung dan Tali Busur:</strong> Besar sudut yang dibentuk oleh garis singgung dan tali busur sama dengan besar sudut keliling yang menghadap busur di dalam sudut tersebut:</p>
+                <ul class="list-disc pl-5 space-y-1 mt-1">
+                    <li>$\angle ACB = \angle BAQ = 64^\circ$ (sama-sama menghadap busur $AB$) $\rightarrow$ <strong>Benar</strong>.</li>
+                    <li>$\angle ABC = \angle CAP = 48^\circ$ (sama-sama menghadap busur $AC$) $\rightarrow$ <strong>Benar</strong>.</li>
+                    <li>Karena garis $PAQ$ lurus ($180^\circ$), maka $\angle BAC = 180^\circ - (48^\circ + 64^\circ) = 180^\circ - 112^\circ = \mathbf{68^\circ} \ne 78^\circ$ $\rightarrow$ <strong>Salah</strong>.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 15 (Variasi Garis Singgung Persekutuan Dalam) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-rose-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">15</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Garis Singgung Persekutuan Dalam</span>
+                    <p class="font-medium text-slate-800 mb-3">Dua buah lingkaran masing-masing berpusat di $P$ dan $Q$ dengan panjang jari-jari $9\text{ cm}$ dan $6\text{ cm}$. Jika panjang garis singgung persekutuan dalam kedua lingkaran tersebut adalah $20\text{ cm}$, hitunglah jarak antara kedua titik pusat $P$ dan $Q$!</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $21\text{ cm}$</div>
+                        <div>B. $23\text{ cm}$</div>
+                        <div class="font-bold text-emerald-700">C. $25\text{ cm}$</div>
+                        <div>D. $27\text{ cm}$</div>
+                        <div>E. $29\text{ cm}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C ($25\text{ cm}$)</p>
+                <p>Gunakan rumus garis singgung persekutuan dalam ($d$):</p>
+                <p>$$d^2 = p^2 - (R + r)^2 \implies p^2 = d^2 + (R + r)^2$$</p>
+                <p>Dengan $d = 20\text{ cm}$, $R = 9\text{ cm}$, dan $r = 6\text{ cm}$:</p>
+                <p>$$p^2 = 20^2 + (9 + 6)^2 = 20^2 + 15^2 = 400 + 225 = 625$$</p>
+                <p>$$p = \sqrt{625} = 25\text{ cm}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 16 (Variasi Lingkaran Dalam Segitiga Siku-Siku) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-rose-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">16</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Lingkaran Dalam Segitiga</span>
+                    <p class="font-medium text-slate-800 mb-3">Perhatikan gambar lingkaran yang menyinggung ketiga sisi segitiga siku-siku $ABC$ berikut.</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 my-3">
+                        <!-- SVG Soal 16: Segitiga siku-siku ABC (siku di B), AB = 12 (skala 120), BC = 16 (skala 160), r = 4 (skala 40) -->
+                        <svg viewBox="0 0 220 175" class="w-full max-w-[210px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2 shrink-0">
+                            <!-- B(35, 145), A(35, 25), C(195, 145) -->
+                            <polygon points="35,25 35,145 195,145" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- Siku-siku di B -->
+                            <polyline points="35,133 47,133 47,145" fill="none" stroke="#475569" stroke-width="1.2"/>
+                            <!-- Lingkaran dalam: pusat (35+40, 145-40) = (75, 105), r = 40 -->
+                            <circle cx="75" cy="105" r="40" fill="#0d9488" fill-opacity="0.12" stroke="#0d9488" stroke-width="1.6"/>
+                            <line x1="75" y1="105" x2="75" y2="145" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="3,2"/>
+                            <circle cx="75" cy="105" r="2.5" fill="#0f172a"/>
+                            <text x="22" y="27" font-size="11" font-weight="bold">A</text>
+                            <text x="22" y="152" font-size="11" font-weight="bold">B</text>
+                            <text x="199" y="152" font-size="11" font-weight="bold">C</text>
+                            <text x="79" y="128" font-size="10" font-weight="bold" fill="#0f766e">r</text>
+                        </svg>
+                        <div>
+                            <p class="font-medium text-slate-800 mb-3">Jika panjang sisi siku-siku $AB = 12\text{ cm}$ dan $BC = 16\text{ cm}$, hitunglah panjang jari-jari lingkaran dalam ($r$) dan luas daerah di luar lingkaran tetapi di dalam segitiga $ABC$! (Gunakan $\pi = 3,14$)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: $r = 4\text{ cm}$ dan Luas Arsir $= 45,76\text{ cm}^2$</p>
+                <p><strong>Langkah 1 (Sisi miring $AC$ & luas segitiga):</strong></p>
+                <ul class="list-disc pl-5 space-y-1 my-1">
+                    <li>$AC = \sqrt{12^2 + 16^2} = \sqrt{144 + 256} = \sqrt{400} = 20\text{ cm}$.</li>
+                    <li>Luas $\triangle ABC = \frac{1}{2} \times 12 \times 16 = 96\text{ cm}^2$.</li>
+                    <li>Setengah keliling $s = \frac{12 + 16 + 20}{2} = 24\text{ cm}$.</li>
+                </ul>
+                <p><strong>Langkah 2 (Jari-jari lingkaran dalam $r$):</strong></p>
+                <p>$$r = \frac{L_{\triangle}}{s} = \frac{96}{24} = 4\text{ cm}$$</p>
+                <p><strong>Langkah 3 (Luas daerah di antara segitiga dan lingkaran):</strong></p>
+                <p>$$L_{\text{sisa}} = L_{\triangle ABC} - L_{\text{lingkaran}} = 96 - (3,14 \times 4^2) = 96 - 50,24 = \mathbf{45,76\text{ cm}^2}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 17 (Variasi Geometri Bersinggungan dalam Persegi Panjang / Kuadrat) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-rose-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">17</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Lingkaran Bersinggungan dalam Persegi</span>
+                    <p class="font-medium text-slate-800 mb-3">Perhatikan gambar persegi $PQRS$ dengan panjang sisi $10\text{ cm}$ berikut.</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 my-3">
+                        <!-- SVG Soal 17: Persegi PQRS sisi 10 cm (150px), seperempat lingkaran berpusat di P(30, 170) berjari-jari 150px, dan lingkaran kecil berjari-jari r di pojok kanan atas -->
+                        <svg viewBox="0 0 210 200" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2 shrink-0">
+                            <rect x="30" y="20" width="150" height="150" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- Seperempat lingkaran berpusat di P(30, 170) R = 150 -->
+                            <path d="M 30 20 A 150 150 0 0 1 180 170" fill="#cbd5e1" fill-opacity="0.35" stroke="#1e293b" stroke-width="1.6"/>
+                            <!-- Lingkaran kecil bersinggungan dengan sisi atas (y=20), sisi kanan (x=180), dan busur R:
+                                 r = 10 * (3 - 2*sqrt(2)) = 10 * 0.17157 = 1.7157 cm -> skala 15px/cm = 25.7px
+                                 Pusat (180 - 25.7, 20 + 25.7) = (154.3, 45.7)
+                            -->
+                            <circle cx="154.3" cy="45.7" r="25.7" fill="#0d9488" fill-opacity="0.2" stroke="#0f766e" stroke-width="1.6"/>
+                            <line x1="154.3" y1="45.7" x2="180" y2="45.7" stroke="#0f766e" stroke-width="1.2"/>
+                            <text x="19" y="175" font-size="11" font-weight="bold">P</text>
+                            <text x="184" y="175" font-size="11" font-weight="bold">Q</text>
+                            <text x="184" y="22" font-size="11" font-weight="bold">R</text>
+                            <text x="19" y="22" font-size="11" font-weight="bold">S</text>
+                            <text x="163" y="42" font-size="10" font-weight="bold" fill="#0f766e">r</text>
+                        </svg>
+                        <div>
+                            <p class="font-medium text-slate-800 mb-3">Di dalam persegi $PQRS$ terdapat seperempat lingkaran yang berpusat di titik $P$ dengan jari-jari $10\text{ cm}$, serta sebuah lingkaran kecil berjari-jari $r$ yang menyinggung sisi $QR$, sisi $RS$, dan busur seperempat lingkaran tersebut. Panjang jari-jari $r$ adalah . . . .</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                                <div>A. $10(2 - \sqrt{2})\text{ cm}$</div>
+                                <div class="font-bold text-emerald-700">B. $10(3 - 2\sqrt{2})\text{ cm}$</div>
+                                <div>C. $5(3 - 2\sqrt{2})\text{ cm}$</div>
+                                <div>D. $10(\sqrt{2} - 1)\text{ cm}$</div>
+                                <div>E. $5(\sqrt{2} - 1)\text{ cm}$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B</p>
+                <p>Perhatikan panjang diagonal persegi $PR = 10\sqrt{2}\text{ cm}$. Diagonal $PR$ melewati pusat lingkaran kecil ($M$) dan titik singgung kedua busur:</p>
+                <ul class="list-disc pl-5 space-y-1 my-1">
+                    <li>Jarak dari sudut $P$ ke pusat $M$ adalah jumlah jari-jari kedua lingkaran yang bersinggungan luar: $PM = 10 + r$.</li>
+                    <li>Jarak dari pusat $M$ ke sudut $R$ adalah diagonal persegi kecil bersisi $r$: $MR = r\sqrt{2}$.</li>
+                </ul>
+                <p>Karena $PM + MR = PR$, maka:</p>
+                <p>$$10 + r + r\sqrt{2} = 10\sqrt{2} \implies r(1 + \sqrt{2}) = 10(\sqrt{2} - 1)$$</p>
+                <p>Rasionalkan penyebutnya:</p>
+                <p>$$r = \frac{10(\sqrt{2} - 1)}{\sqrt{2} + 1} \times \frac{\sqrt{2} - 1}{\sqrt{2} - 1} = 10(\sqrt{2} - 1)^2 = 10(2 - 2\sqrt{2} + 1) = \mathbf{10(3 - 2\sqrt{2})\text{ cm}}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 18 (Variasi Panjang Lilitan Tali / Sabuk Tiga Pipa) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-rose-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">18</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Panjang Sabuk Mengikat Tiga Pipa Identik</span>
+                    <p class="font-medium text-slate-800 mb-3">Tiga buah pipa paralon berbentuk tabung dengan jari-jari masing-masing $14\text{ cm}$ diikat erat menggunakan tali seperti tampak pada penampang berikut.</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 my-3">
+                        <!-- SVG Soal 18: Tiga lingkaran identik bersinggungan membentuk segitiga sama sisi, diikat tali -->
+                        <svg viewBox="0 0 210 190" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2 shrink-0">
+                            <!-- Jari-jari r = 34px. Pusat bawah: (71, 130) dan (139, 130). Pusat atas: (105, 130 - 68*sin(60)) = (105, 71.1) -->
+                            <circle cx="71" cy="130" r="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+                            <circle cx="139" cy="130" r="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+                            <circle cx="105" cy="71.1" r="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+                            <!-- Tali lilitan luar -->
+                            <line x1="71" y1="164" x2="139" y2="164" stroke="#0f766e" stroke-width="2.2"/>
+                            <line x1="41.6" y1="113" x2="75.6" y2="54.1" stroke="#0f766e" stroke-width="2.2"/>
+                            <line x1="168.4" y1="113" x2="134.4" y2="54.1" stroke="#0f766e" stroke-width="2.2"/>
+                            <path d="M 75.6 54.1 A 34 34 0 0 1 134.4 54.1" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+                            <path d="M 41.6 113 A 34 34 0 0 0 71 164" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+                            <path d="M 139 164 A 34 34 0 0 0 168.4 113" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+                        </svg>
+                        <div>
+                            <p class="font-medium text-slate-800 mb-3">Jika $\pi = \frac{22}{7}$, panjang tali minimal yang diperlukan untuk mengikat ketiga pipa tersebut satu kali lilitan adalah . . . .</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm text-slate-700">
+                                <div>A. $130\text{ cm}$</div>
+                                <div>B. $158\text{ cm}$</div>
+                                <div class="font-bold text-emerald-700">C. $172\text{ cm}$</div>
+                                <div>D. $186\text{ cm}$</div>
+                                <div>E. $216\text{ cm}$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C ($172\text{ cm}$)</p>
+                <p><strong>Rumus Praktis Lilitan $n$ Lingkaran Identik:</strong></p>
+                <p>$$P_{\text{tali}} = (\text{Jumlah jarak antar pusat luar}) + 1 \text{ Keliling Lingkaran}$$</p>
+                <ul class="list-disc pl-5 space-y-1 my-1">
+                    <li>Terdapat $3$ ruas garis lurus yang masing-masing panjangnya sama dengan diameter pipa ($2r = 2 \times 14 = 28\text{ cm}$), sehingga total bagian lurus $= 3 \times 28 = 84\text{ cm}$.</li>
+                    <li>Terdapat $3$ busur lengkung di setiap sudut yang masing-masing bersudut pusat $120^\circ$, sehingga gabungan ketiganya membentuk $3 \times 120^\circ = 360^\circ$ ($1$ keliling penuh):
+                        <br>$K = 2\pi r = 2 \times \frac{22}{7} \times 14 = 88\text{ cm}$.</li>
+                </ul>
+                <p>Total panjang tali minimal $= 84 + 88 = \mathbf{172\text{ cm}}$.</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 19 (Variasi Perpotongan Dua Tali Busur di Dalam & Kuasa Titik / Power of a Point) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-rose-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">19</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Panjang Ruas Tali Busur Berpotongan</span>
+                    <p class="font-medium text-slate-800 mb-3">Pada sebuah lingkaran, tali busur $AB$ dan tali busur $CD$ berpotongan di dalam lingkaran pada titik $E$. Diketahui panjang $AE = 8\text{ cm}$, $EB = 6\text{ cm}$, dan $CE = 4\text{ cm}$. Panjang tali busur $CD$ seluruhnya adalah . . . .</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $10\text{ cm}$</div>
+                        <div>B. $12\text{ cm}$</div>
+                        <div>C. $14\text{ cm}$</div>
+                        <div class="font-bold text-emerald-700">D. $16\text{ cm}$</div>
+                        <div>E. $18\text{ cm}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: D ($16\text{ cm}$)</p>
+                <p>Berdasarkan <strong>Teorema Dua Tali Busur Berpotongan di Dalam Lingkaran</strong> (kesebangunan $\triangle AEC \sim \triangle DEB$):</p>
+                <p>$$AE \times EB = CE \times ED$$</p>
+                <p>$$8 \times 6 = 4 \times ED \implies 48 = 4 \cdot ED \implies ED = 12\text{ cm}$$</p>
+                <p>Yang ditanyakan adalah panjang tali busur $CD$ <strong>seluruhnya</strong>:</p>
+                <p>$$CD = CE + ED = 4 + 12 = \mathbf{16\text{ cm}}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 20 (Variasi Sudut Tali Busur & Sekan Berpotongan di Luar Lingkaran) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-rose-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">20</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Sudut Perpotongan Garis Singgung & Tali Busur di Luar Lingkaran</span>
+                    <p class="font-medium text-slate-800 mb-3">Perhatikan gambar berikut.</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 my-3">
+                        <!-- SVG Soal 20 -->
+                        <svg viewBox="0 0 260 180" class="w-full max-w-[250px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2 shrink-0">
+                            <circle cx="95" cy="95" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <line x1="235" y1="145" x2="115" y2="36.3" stroke="#1e293b" stroke-width="1.6"/>
+                            <line x1="235" y1="145" x2="35" y2="110" stroke="#1e293b" stroke-width="1.6"/>
+                            <circle cx="95" cy="95" r="2.8" fill="#0f172a"/>
+                            <text x="112" y="29" font-size="11" font-weight="bold">A</text>
+                            <text x="148" y="141" font-size="11" font-weight="bold">B</text>
+                            <text x="23" y="113" font-size="11" font-weight="bold">C</text>
+                            <text x="239" y="149" font-size="11" font-weight="bold">P</text>
+                            <text x="84" y="98" font-size="11" font-weight="bold">O</text>
+                            <text x="195" y="133" font-size="10" font-weight="bold">32°</text>
+                        </svg>
+                        <div>
+                            <p class="font-medium text-slate-800 mb-3">Garis $PA$ menyinggung lingkaran di titik $A$, sedangkan garis $PC$ memotong lingkaran di titik $B$ dan $C$. Jika besar $\angle APC = 32^\circ$ dan ukuran sudut pusat busur kecil $AB$ adalah $74^\circ$, hitunglah besar sudut keliling $\angle BAC$!</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm text-slate-700">
+                                <div>A. $37^\circ$</div>
+                                <div>B. $69^\circ$</div>
+                                <div class="font-bold text-emerald-700">C. $74^\circ$</div>
+                                <div>D. $106^\circ$</div>
+                                <div>E. $138^\circ$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C ($74^\circ$)</p>
+                <p><strong>Langkah 1 (Menentukan ukuran derajat busur $AC$):</strong></p>
+                <p>$$\angle APC = \frac{1}{2}(\text{busur } AC - \text{busur } AB)$$</p>
+                <p>$$32^\circ = \frac{1}{2}(\text{busur } AC - 74^\circ) \implies \text{busur } AC - 74^\circ = 64^\circ \implies \text{busur } AC = 138^\circ$$</p>
+                <p><strong>Langkah 2 (Menentukan sudut keliling $\angle BAC$):</strong></p>
+                <p>$$\text{busur } BC = 360^\circ - (74^\circ + 138^\circ) = 148^\circ \implies \angle BAC = \frac{1}{2} \times 148^\circ = \mathbf{74^\circ}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 21 (Tambahan: Panjang Tali Busur & Sudut Pusat) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">21</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Panjang Busur & Luas Juring</span>
+                    <p class="font-medium text-slate-800 mb-3">Pada sebuah lingkaran berpusat di $O$ dengan jari-jari $14\text{ cm}$, terdapat juring $AOB$ dengan besar sudut pusat $\angle AOB = 45^\circ$. Jika $\pi = \frac{22}{7}$, tentukan panjang busur $AB$ dan luas juring $AOB$!</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                        <div>A. Panjang busur $11\text{ cm}$ dan luas juring $77\text{ cm}^2$</div>
+                        <div class="font-bold text-emerald-700">B. Panjang busur $11\text{ cm}$ dan luas juring $77\text{ cm}^2$ (Opsi Utama)</div>
+                        <div>C. Panjang busur $22\text{ cm}$ dan luas juring $154\text{ cm}^2$</div>
+                        <div>D. Panjang busur $11\text{ cm}$ dan luas juring $154\text{ cm}^2$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B (Panjang busur $11\text{ cm}$ dan luas juring $77\text{ cm}^2$)</p>
+                <p>Proporsi sudut pusat terhadap satu lingkaran penuh ($360^\circ$) adalah $\frac{45^\circ}{360^\circ} = \frac{1}{8}$:</p>
+                <ul class="list-disc pl-5 space-y-1 mt-1">
+                    <li><strong>Panjang busur $AB$:</strong> $\frac{1}{8} \times 2\pi r = \frac{1}{8} \times 2 \times \frac{22}{7} \times 14 = \frac{1}{8} \times 88 = \mathbf{11\text{ cm}}$.</li>
+                    <li><strong>Luas juring $AOB$:</strong> $\frac{1}{8} \times \pi r^2 = \frac{1}{8} \times \frac{22}{7} \times 14^2 = \frac{1}{8} \times 616 = \mathbf{77\text{ cm}^2}$.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 22 (Tambahan: Sudut Keliling & Segitiga Sama Kaki) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">22</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Sudut Keliling Menghadap Busur Sama</span>
+                    <p class="font-medium text-slate-800 mb-3">Titik $K, L, M,$ dan $N$ terletak pada keliling lingkaran. Diketahui $\angle KLN = (2x + 10)^\circ$ dan $\angle KMN = (3x - 15)^\circ$. Jika kedua sudut keliling tersebut menghadap busur $KN$ yang sama, besar $\angle KLN$ adalah . . . .</p>
+                    <div class="flex justify-center my-3">
+                        <svg viewBox="0 0 210 175" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                            <circle cx="105" cy="88" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- K(52, 118), N(158, 118), L(78, 32), M(136, 34) -->
+                            <line x1="52" y1="118" x2="78" y2="32" stroke="#1e293b" stroke-width="1.4"/>
+                            <line x1="158" y1="118" x2="78" y2="32" stroke="#1e293b" stroke-width="1.4"/>
+                            <line x1="52" y1="118" x2="136" y2="34" stroke="#1e293b" stroke-width="1.4"/>
+                            <line x1="158" y1="118" x2="136" y2="34" stroke="#1e293b" stroke-width="1.4"/>
+                            <text x="41" y="122" font-size="11" font-weight="bold">K</text>
+                            <text x="162" y="122" font-size="11" font-weight="bold">N</text>
+                            <text x="74" y="25" font-size="11" font-weight="bold">L</text>
+                            <text x="138" y="27" font-size="11" font-weight="bold">M</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $45^\circ$</div>
+                        <div>B. $50^\circ$</div>
+                        <div>C. $55^\circ$</div>
+                        <div class="font-bold text-emerald-700">D. $60^\circ$</div>
+                        <div>E. $65^\circ$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: D ($60^\circ$)</p>
+                <p>Sudut-sudut keliling yang menghadap busur yang sama besarnya sama ($\angle KLN = \angle KMN$):</p>
+                <p>$$2x + 10 = 3x - 15 \implies 25 = x \implies x = 25$$</p>
+                <p>Substitusikan $x = 25$ ke $\angle KLN$:</p>
+                <p>$$\angle KLN = 2(25) + 10 = 50^\circ + 10^\circ = \mathbf{60^\circ}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 23 (Tambahan: Segi Empat Tali Busur) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">23</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Sudut Berhadapan Segi Empat Tali Busur</span>
+                    <p class="font-medium text-slate-800 mb-3">Pada segi empat tali busur $ABCD$, perbandingan besar sudut $\angle A : \angle C = 2 : 7$ dan besar $\angle B = 84^\circ$. Besar sudut $\angle D$ adalah . . . .</p>
+                    <div class="flex justify-center my-3">
+                        <svg viewBox="0 0 210 175" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                            <circle cx="105" cy="88" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <polygon points="52,118 148,132 162,56 64,34" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                            <text x="40" y="122" font-size="11" font-weight="bold">A</text>
+                            <text x="150" y="145" font-size="11" font-weight="bold">B</text>
+                            <text x="167" y="57" font-size="11" font-weight="bold">C</text>
+                            <text x="52" y="30" font-size="11" font-weight="bold">D</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $76^\circ$</div>
+                        <div>B. $84^\circ$</div>
+                        <div class="font-bold text-emerald-700">C. $96^\circ$</div>
+                        <div>D. $104^\circ$</div>
+                        <div>E. $140^\circ$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C ($96^\circ$)</p>
+                <p>Pada segi empat tali busur $ABCD$, sudut-sudut yang berhadapan saling berpelurus (jumlahnya $180^\circ$):</p>
+                <p>$$\angle B + \angle D = 180^\circ \implies 84^\circ + \angle D = 180^\circ \implies \angle D = \mathbf{96^\circ}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 24 (Tambahan: Sudut Pusat & Keliling Refleks) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">24</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Sudut Keliling Tumpul & Sudut Pusat</span>
+                    <p class="font-medium text-slate-800 mb-3">Titik $A, B,$ dan $C$ terletak pada lingkaran berpusat di $O$. Jika besar sudut pusat kecil $\angle AOC = 130^\circ$ dan titik $B$ terletak pada busur besar $AC$, besar sudut keliling $\angle ABC$ adalah . . . .</p>
+                    <div class="flex justify-center my-3">
+                        <svg viewBox="0 0 210 180" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                            <circle cx="105" cy="92" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- O(105,92), A(50,122), C(160,122), B(105,30) -->
+                            <line x1="105" y1="92" x2="50" y2="122" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="105" y1="92" x2="160" y2="122" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="50" y1="122" x2="105" y2="30" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="160" y1="122" x2="105" y2="30" stroke="#1e293b" stroke-width="1.5"/>
+                            <circle cx="105" cy="92" r="2.8" fill="#0f172a"/>
+                            <text x="38" y="126" font-size="11" font-weight="bold">A</text>
+                            <text x="164" y="126" font-size="11" font-weight="bold">C</text>
+                            <text x="105" y="23" font-size="11" font-weight="bold" text-anchor="middle">B</text>
+                            <text x="105" y="107" font-size="11" font-weight="bold" text-anchor="middle">O</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $50^\circ$</div>
+                        <div class="font-bold text-emerald-700">B. $65^\circ$</div>
+                        <div>C. $115^\circ$</div>
+                        <div>D. $130^\circ$</div>
+                        <div>E. $230^\circ$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B ($65^\circ$)</p>
+                <p>Sudut keliling $\angle ABC$ menghadap busur kecil $AC$ yang sama dengan sudut pusat kecil $\angle AOC = 130^\circ$:</p>
+                <p>$$\angle ABC = \frac{1}{2} \times \angle AOC = \frac{1}{2} \times 130^\circ = \mathbf{65^\circ}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 25 (Tambahan: Tali Busur & Jarak ke Pusat) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">25</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Panjang Tali Busur dengan Apotema</span>
+                    <p class="font-medium text-slate-800 mb-3">Sebuah lingkaran memiliki jari-jari $25\text{ cm}$. Jika jarak sebuah tali busur dari titik pusat lingkaran (panjang apotema) adalah $7\text{ cm}$, panjang tali busur tersebut adalah . . . .</p>
+                    <div class="flex justify-center my-3">
+                        <svg viewBox="0 0 210 175" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                            <circle cx="105" cy="88" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- Tali busur mendatar di atas y=58, apotema ke O(105,88) -->
+                            <line x1="50" y1="58" x2="160" y2="58" stroke="#1e293b" stroke-width="1.6"/>
+                            <line x1="105" y1="58" x2="105" y2="88" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3,2"/>
+                            <line x1="105" y1="88" x2="160" y2="58" stroke="#64748b" stroke-width="1.2"/>
+                            <circle cx="105" cy="88" r="2.8" fill="#0f172a"/>
+                            <text x="105" y="102" font-size="11" font-weight="bold" text-anchor="middle">O</text>
+                            <text x="110" y="76" font-size="10" font-weight="bold" fill="#0f766e">7</text>
+                            <text x="135" y="81" font-size="10" font-weight="bold" fill="#475569">25</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $24\text{ cm}$</div>
+                        <div>B. $32\text{ cm}$</div>
+                        <div>C. $40\text{ cm}$</div>
+                        <div class="font-bold text-emerald-700">D. $48\text{ cm}$</div>
+                        <div>E. $50\text{ cm}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: D ($48\text{ cm}$)</p>
+                <p>Dengan Teorema Pythagoras pada segitiga siku-siku yang dibentuk oleh jari-jari ($r = 25$), apotema ($a = 7$), dan setengah tali busur ($\frac{1}{2}c$):</p>
+                <p>$$\frac{1}{2}c = \sqrt{25^2 - 7^2} = \sqrt{625 - 49} = \sqrt{576} = 24\text{ cm}$$</p>
+                <p>Maka panjang tali busur seluruhnya adalah $c = 2 \times 24 = \mathbf{48\text{ cm}}$.</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 26 (Tambahan: Sudut Antara Dua Tali Busur Berpotongan di Dalam) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">26</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Sudut Dua Tali Busur Berpotongan di Dalam</span>
+                    <p class="font-medium text-slate-800 mb-3">Tali busur $PQ$ dan $RS$ berpotongan di dalam lingkaran di titik $T$. Jika besar busur $PR = 68^\circ$ dan busur $QS = 92^\circ$, besar sudut $\angle PT R$ adalah . . . .</p>
+                    <div class="flex justify-center my-3">
+                        <svg viewBox="0 0 210 175" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                            <circle cx="105" cy="88" r="62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- P(55,52), Q(162,116), R(52,118), S(158,48) -> potong di T sekitar (106,84) -->
+                            <line x1="55" y1="52" x2="162" y2="116" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="52" y1="118" x2="158" y2="48" stroke="#1e293b" stroke-width="1.5"/>
+                            <circle cx="106" cy="84" r="2.5" fill="#0f172a"/>
+                            <text x="44" y="50" font-size="11" font-weight="bold">P</text>
+                            <text x="165" y="122" font-size="11" font-weight="bold">Q</text>
+                            <text x="41" y="124" font-size="11" font-weight="bold">R</text>
+                            <text x="162" y="47" font-size="11" font-weight="bold">S</text>
+                            <text x="106" y="77" font-size="11" font-weight="bold" text-anchor="middle">T</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $68^\circ$</div>
+                        <div>B. $74^\circ$</div>
+                        <div class="font-bold text-emerald-700">C. $80^\circ$</div>
+                        <div>D. $92^\circ$</div>
+                        <div>E. $100^\circ$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C ($80^\circ$)</p>
+                <p>Besar sudut antara dua tali busur yang berpotongan di dalam lingkaran sama dengan setengah jumlah kedua busur yang diapitnya:</p>
+                <p>$$\angle PTR = \frac{1}{2}(\text{busur } PR + \text{busur } QS) = \frac{1}{2}(68^\circ + 92^\circ) = \frac{1}{2}(160^\circ) = \mathbf{80^\circ}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 27 (Tambahan: Panjang Garis Singgung dari Titik di Luar Lingkaran) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-rose-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">27</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Panjang Garis Singgung Lingkaran</span>
+                    <p class="font-medium text-slate-800 mb-3">Titik $A$ terletak di luar lingkaran berpusat di $O$ dengan jari-jari $9\text{ cm}$. Jika jarak $OA = 15\text{ cm}$, panjang garis singgung yang ditarik dari titik $A$ ke lingkaran tersebut adalah . . . .</p>
+                    <div class="flex justify-center my-3">
+                        <svg viewBox="0 0 230 160" class="w-full max-w-[220px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                            <circle cx="80" cy="85" r="45" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- A(195, 85), titik singgung atas T: dx = 45^2 / 120 = 16.875 -> x = 80 + 16.875 = 96.875, y = 85 - sqrt(45^2 - 16.875^2) = 85 - 41.7 = 43.3 -->
+                            <line x1="80" y1="85" x2="195" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+                            <line x1="80" y1="85" x2="96.9" y2="43.3" stroke="#0d9488" stroke-width="1.5"/>
+                            <line x1="195" y1="85" x2="96.9" y2="43.3" stroke="#1e293b" stroke-width="1.6"/>
+                            <circle cx="80" cy="85" r="2.8" fill="#0f172a"/>
+                            <text x="68" y="89" font-size="11" font-weight="bold">O</text>
+                            <text x="199" y="89" font-size="11" font-weight="bold">A</text>
+                            <text x="95" y="37" font-size="11" font-weight="bold">T</text>
+                            <text x="138" y="99" font-size="10" font-weight="bold" fill="#475569">15</text>
+                            <text x="80" y="64" font-size="10" font-weight="bold" fill="#0f766e">9</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $6\text{ cm}$</div>
+                        <div>B. $8\text{ cm}$</div>
+                        <div>C. $10\text{ cm}$</div>
+                        <div class="font-bold text-emerald-700">D. $12\text{ cm}$</div>
+                        <div>E. $18\text{ cm}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: D ($12\text{ cm}$)</p>
+                <p>Garis singgung selalu tegak lurus jari-jari di titik singgung ($T$), sehingga $\triangle OAT$ siku-siku di $T$:</p>
+                <p>$$AT = \sqrt{OA^2 - OT^2} = \sqrt{15^2 - 9^2} = \sqrt{225 - 81} = \sqrt{144} = \mathbf{12\text{ cm}}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 28 (Tambahan: Garis Singgung Persekutuan Luar Mencari Jarak Pusat) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-rose-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">28</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Garis Singgung Persekutuan Luar</span>
+                    <p class="font-medium text-slate-800 mb-3">Dua lingkaran memiliki jari-jari $18\text{ cm}$ dan $6\text{ cm}$. Jika panjang garis singgung persekutuan luar kedua lingkaran tersebut adalah $16\text{ cm}$, jarak antara kedua pusat lingkaran adalah . . . .</p>
+                    <div class="flex justify-center my-3">
+                        <svg viewBox="0 0 250 155" class="w-full max-w-[240px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                            <circle cx="70" cy="80" r="46" fill="none" stroke="#1e293b" stroke-width="1.7"/>
+                            <circle cx="185" cy="80" r="18" fill="none" stroke="#1e293b" stroke-width="1.7"/>
+                            <!-- Garis singgung luar atas: dy = 46 - 18 = 28, dx = sqrt(115^2 - 28^2) = 111.5 -->
+                            <line x1="70" y1="34" x2="185" y2="62" stroke="#0d9488" stroke-width="1.6"/>
+                            <line x1="70" y1="80" x2="185" y2="80" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+                            <circle cx="70" cy="80" r="2.5" fill="#0f172a"/>
+                            <circle cx="185" cy="80" r="2.5" fill="#0f172a"/>
+                            <text x="70" y="96" font-size="10" font-weight="bold" text-anchor="middle">P (R=18)</text>
+                            <text x="185" y="110" font-size="10" font-weight="bold" text-anchor="middle">Q (r=6)</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $18\text{ cm}$</div>
+                        <div class="font-bold text-emerald-700">B. $20\text{ cm}$</div>
+                        <div>C. $22\text{ cm}$</div>
+                        <div>D. $24\text{ cm}$</div>
+                        <div>E. $26\text{ cm}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B ($20\text{ cm}$)</p>
+                <p>Gunakan rumus $p = \sqrt{l^2 + (R - r)^2}$ dengan $l = 16$, $R = 18$, dan $r = 6$:</p>
+                <p>$$p = \sqrt{16^2 + (18 - 6)^2} = \sqrt{256 + 144} = \sqrt{400} = \mathbf{20\text{ cm}}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 29 (Tambahan: Sudut Antara Dua Garis Singgung dari Titik Luar) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-rose-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">29</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Layang-Layang Garis Singgung</span>
+                    <p class="font-medium text-slate-800 mb-3">Garis $PA$ dan $PB$ menyinggung lingkaran berpusat di $O$ masing-masing di titik $A$ dan $B$. Jika besar $\angle APB = 52^\circ$, besar sudut pusat $\angle AOB$ adalah . . . .</p>
+                    <div class="flex justify-center my-3">
+                        <svg viewBox="0 0 230 165" class="w-full max-w-[220px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                            <circle cx="135" cy="85" r="42" fill="none" stroke="#1e293b" stroke-width="1.7"/>
+                            <!-- P(32, 85), singgung ke lingkaran pusat (135,85) r=42: jarak PO = 103, sin(theta) = 42/103 -> theta = 24.06 deg -->
+                            <line x1="32" y1="85" x2="122.4" y2="44.6" stroke="#1e293b" stroke-width="1.6"/>
+                            <line x1="32" y1="85" x2="122.4" y2="125.4" stroke="#1e293b" stroke-width="1.6"/>
+                            <line x1="135" y1="85" x2="122.4" y2="44.6" stroke="#0d9488" stroke-width="1.4"/>
+                            <line x1="135" y1="85" x2="122.4" y2="125.4" stroke="#0d9488" stroke-width="1.4"/>
+                            <circle cx="135" cy="85" r="2.8" fill="#0f172a"/>
+                            <text x="20" y="89" font-size="11" font-weight="bold">P</text>
+                            <text x="141" y="89" font-size="11" font-weight="bold">O</text>
+                            <text x="122" y="38" font-size="11" font-weight="bold" text-anchor="middle">A</text>
+                            <text x="122" y="139" font-size="11" font-weight="bold" text-anchor="middle">B</text>
+                            <text x="58" y="81" font-size="10" font-weight="bold">52°</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $52^\circ$</div>
+                        <div>B. $64^\circ$</div>
+                        <div>C. $104^\circ$</div>
+                        <div class="font-bold text-emerald-700">D. $128^\circ$</div>
+                        <div>E. $142^\circ$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: D ($128^\circ$)</p>
+                <p>Pada segi empat $OAPB$, $\angle OAP = \angle OBP = 90^\circ$, sehingga $\angle AOB$ dan $\angle APB$ saling berpelurus:</p>
+                <p>$$\angle AOB = 180^\circ - \angle APB = 180^\circ - 52^\circ = \mathbf{128^\circ}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 30 (Tambahan: Kuasa Titik Sekan-Sekan) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-rose-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">30</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Garis Sekan Berpotongan di Luar Lingkaran</span>
+                    <p class="font-medium text-slate-800 mb-3">Dari titik $P$ di luar lingkaran ditarik garis sekan $PAB$ (memotong lingkaran di $A$ dan $B$) serta garis sekan $PCD$ (memotong lingkaran di $C$ dan $D$). Jika $PA = 4\text{ cm}$, $AB = 8\text{ cm}$, dan $PC = 3\text{ cm}$, panjang $PD$ adalah . . . .</p>
+                    <div class="flex justify-center my-3">
+                        <svg viewBox="0 0 250 175" class="w-full max-w-[240px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                            <circle cx="145" cy="88" r="55" fill="none" stroke="#1e293b" stroke-width="1.7"/>
+                            <!-- P(28, 128): garis atas ke (215, 38) memotong lingkaran di A dan B; garis bawah ke (215, 118) memotong lingkaran di C dan D -->
+                            <line x1="28" y1="128" x2="215" y2="38" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="28" y1="128" x2="215" y2="118" stroke="#1e293b" stroke-width="1.5"/>
+                            <text x="17" y="132" font-size="11" font-weight="bold">P</text>
+                            <text x="92" y="86" font-size="10" font-weight="bold">A</text>
+                            <text x="168" y="50" font-size="10" font-weight="bold">B</text>
+                            <text x="90" y="136" font-size="10" font-weight="bold">C</text>
+                            <text x="195" y="130" font-size="10" font-weight="bold">D</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $12\text{ cm}$</div>
+                        <div>B. $14\text{ cm}$</div>
+                        <div class="font-bold text-emerald-700">C. $16\text{ cm}$</div>
+                        <div>D. $18\text{ cm}$</div>
+                        <div>E. $20\text{ cm}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C ($16\text{ cm}$)</p>
+                <p>Gunakan teorema kuasa titik untuk dua garis sekan dari titik luar $P$: $PA \times PB = PC \times PD$.</p>
+                <p>Dengan $PB = PA + AB = 4 + 8 = 12\text{ cm}$:</p>
+                <p>$$4 \times 12 = 3 \times PD \implies 48 = 3 \cdot PD \implies PD = \mathbf{16\text{ cm}}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 31 (Tambahan: Fungsi Komposisi & Nilai) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-indigo-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">31</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Komposisi Fungsi Linear & Kuadrat</span>
+                    <p class="font-medium text-slate-800 mb-3">Diketahui $f(x) = 2x + 3$ dan $g(x) = x^2 - 1$. Rumus fungsi $(f \circ g)(x)$ adalah . . . .</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm text-slate-700">
+                        <div>A. $2x^2 + 3$</div>
+                        <div class="font-bold text-emerald-700">B. $2x^2 + 1$</div>
+                        <div>C. $4x^2 + 12x + 8$</div>
+                        <div>D. $4x^2 + 8$</div>
+                        <div>E. $x^2 + 2x + 2$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B</p>
+                <p>$$(f \circ g)(x) = f(g(x)) = 2(x^2 - 1) + 3 = 2x^2 - 2 + 3 = \mathbf{2x^2 + 1}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 32 (Tambahan: Fungsi Invers Pecahan Linear) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-indigo-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">32</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Fungsi Invers Rasional</span>
+                    <p class="font-medium text-slate-800 mb-3">Jika $f(x) = \frac{5x - 2}{x + 3}$ untuk $x \ne -3$, maka nilai $f^{-1}(3)$ adalah . . . .</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $3$</div>
+                        <div>B. $4$</div>
+                        <div class="font-bold text-emerald-700">C. $\frac{11}{2}$</div>
+                        <div>D. $6$</div>
+                        <div>E. $\frac{13}{2}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C ($\frac{11}{2}$)</p>
+                <p>Misalkan $f^{-1}(3) = k \implies f(k) = 3$:</p>
+                <p>$$\frac{5k - 2}{k + 3} = 3 \implies 5k - 2 = 3(k + 3) \implies 5k - 2 = 3k + 9 \implies 2k = 11 \implies k = \mathbf{\frac{11}{2}}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 33 (Tambahan: Domain Komposisi Fungsi) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-teal-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">33</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded mb-2 inline-block">Variasi Daerah Asal Fungsi Komposisi</span>
+                    <p class="font-medium text-slate-800 mb-3">Diketahui $f(x) = \sqrt{x - 2}$ dan $g(x) = 3x + 1$. Daerah asal fungsi komposisi $(f \circ g)(x)$ adalah . . . .</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                        <div>A. $\{x \mid x \ge 2, x \in \mathbb{R}\}$</div>
+                        <div class="font-bold text-emerald-700">B. $\{x \mid x \ge \frac{1}{3}, x \in \mathbb{R}\}$</div>
+                        <div>C. $\{x \mid x \ge 1, x \in \mathbb{R}\}$</div>
+                        <div>D. $\{x \mid x \le \frac{1}{3}, x \in \mathbb{R}\}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B</p>
+                <p>Rumus $(f \circ g)(x) = f(g(x)) = \sqrt{(3x + 1) - 2} = \sqrt{3x - 1}$. Syarat akar terdefinisi:</p>
+                <p>$$3x - 1 \ge 0 \implies 3x \ge 1 \implies x \ge \frac{1}{3}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 34 (Tambahan: Aplikasi Fungsi Invers Tarif) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-indigo-700 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">34</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded mb-2 inline-block">Variasi Aplikasi Fungsi Invers (Tarif Sewa)</span>
+                    <p class="font-medium text-slate-800 mb-3">Tarif sewa sepeda listrik di taman wisata terdiri atas biaya awal $\text{Rp}10.000,00$ ditambah $\text{Rp}4.000,00$ per jam. Jika total biaya sewa selama $t$ jam adalah $C(t) = 4.000t + 10.000$, rumus lama waktu sewa $t$ sebagai fungsi dari biaya $C$ adalah . . . .</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                        <div>A. $t(C) = \frac{C + 10.000}{4.000}$</div>
+                        <div class="font-bold text-emerald-700">B. $t(C) = \frac{C - 10.000}{4.000}$</div>
+                        <div>C. $t(C) = 4.000C - 10.000$</div>
+                        <div>D. $t(C) = \frac{C - 4.000}{10.000}$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: B</p>
+                <p>Dari $C = 4.000t + 10.000$, kurangkan $10.000$ lalu bagi dengan $4.000$:</p>
+                <p>$$4.000t = C - 10.000 \implies t = \frac{C - 10.000}{4.000}$$</p>
+            </div>
+        </article>
+
+        <!-- ==================== SOAL 35 (Tambahan: Sudut Pusat, Keliling & Segitiga pada Lingkaran) ==================== -->
+        <article class="soal-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-3">
+                <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-lg text-sm shrink-0">35</span>
+                <div class="w-full">
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded mb-2 inline-block">Variasi Gabungan Sudut Keliling & Sudut Pusat</span>
+                    <p class="font-medium text-slate-800 mb-3">Titik $A, B, C,$ dan $D$ terletak pada lingkaran berpusat di $O$. Diketahui $\angle AOB = 80^\circ$ dan $\angle COD = 50^\circ$, dengan busur $AB$ dan busur $CD$ saling lepas. Jika titik $E$ terletak di dalam lingkaran tempat perpotongan tali busur $AD$ dan $BC$, besar $\angle AEB$ adalah . . . .</p>
+                    <div class="flex justify-center my-3">
+                        <svg viewBox="0 0 210 175" class="w-full max-w-[200px] h-auto border border-slate-200 rounded-xl bg-slate-50 p-2">
+                            <circle cx="105" cy="88" r="60" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- A(52,118), B(158,118), C(152,48), D(58,48) -> AD dan BC potong di E sekitar (105,83) -->
+                            <line x1="52" y1="118" x2="58" y2="48" stroke="#1e293b" stroke-width="1.4"/>
+                            <line x1="158" y1="118" x2="152" y2="48" stroke="#1e293b" stroke-width="1.4"/>
+                            <line x1="58" y1="48" x2="158" y2="118" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="52" y1="118" x2="152" y2="48" stroke="#1e293b" stroke-width="1.5"/>
+                            <circle cx="105" cy="83" r="2.5" fill="#0f172a"/>
+                            <text x="40" y="122" font-size="11" font-weight="bold">A</text>
+                            <text x="162" y="122" font-size="11" font-weight="bold">B</text>
+                            <text x="156" y="45" font-size="11" font-weight="bold">C</text>
+                            <text x="46" y="45" font-size="11" font-weight="bold">D</text>
+                            <text x="105" y="75" font-size="11" font-weight="bold" text-anchor="middle">E</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-slate-700">
+                        <div>A. $30^\circ$</div>
+                        <div>B. $50^\circ$</div>
+                        <div class="font-bold text-emerald-700">C. $65^\circ$</div>
+                        <div>D. $80^\circ$</div>
+                        <div>E. $130^\circ$</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pembahasan-box mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800">
+                <p class="font-bold text-emerald-800 mb-2">Kunci Jawaban: C ($65^\circ$)</p>
+                <p>Besar sudut $\angle AEB$ yang dibentuk dua tali busur $AD$ dan $BC$ yang berpotongan di dalam lingkaran adalah setengah dari jumlah ukuran busur $AB$ dan busur $CD$:</p>
+                <p>$$\angle AEB = \frac{1}{2}(\text{busur } AB + \text{busur } CD) = \frac{1}{2}(80^\circ + 50^\circ) = \frac{1}{2}(130^\circ) = \mathbf{65^\circ}$$</p>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 text-xs mt-12 no-print">
+        <p>Bank Soal Variasi & Pengayaan (35 Soal) • Asesmen Sumatif Matematika Kelas 11</p>
+    </footer>
+
+    <script>
+        function toggleAllSolutions(show) {
+            const boxes = document.querySelectorAll('.pembahasan-box');
+            boxes.forEach(box => {
+                box.style.display = show ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
